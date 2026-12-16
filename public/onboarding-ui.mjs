@@ -14,4 +14,4 @@ async function save(skip){
 form.addEventListener('submit',e=>{e.preventDefault();save(false);});$('onboardSkip').addEventListener('click',()=>save(true));
 // Escape is a non-destructive dismissal. The survey returns on a later entry until saved/skipped.
 dialog.addEventListener('cancel',()=>{});
-api('onboarding').then(d=>{if(d.signedIn&&!d.onboarded){$('onboardAlias').value=d.suggestedAlias||'';$('onboardPublic').checked=false;if(typeof dialog.showModal==='function')dialog.showModal();}}).catch(()=>{});
+api('onboarding').then(d=>{if(d.signedIn&&!d.onboarded){$('onboardAlias').value=d.suggestedAlias||'';if(document.body.dataset.hostedAccount==='verified'){$('onboardAlias').readOnly=true;document.querySelector('label[for=onboardAlias]').textContent='Verified username';$('onboardAlias').nextElementSibling.textContent='This is your unique investigator username.';}$('onboardPublic').checked=false;if(typeof dialog.showModal==='function')dialog.showModal();}}).catch(()=>{});

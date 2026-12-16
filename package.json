@@ -1,5 +1,5 @@
 {
-  "name": "stellar-detect",
+  "name": "stellardetect",
   "version": "1.0.0",
   "description": "Blockchain investigation game on Stellar testnet",
   "type": "module",

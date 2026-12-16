@@ -11,6 +11,9 @@ const chapterNames={1:'Academy',2:'Fieldwork',3:'The Nova incident'};
 const modeNames={single:'Receipt audit',split:'Payment assembly',trail:'Trace reconstruction'};
 let manifest,index=0,receipts=[],selected=null,loading=true,error=null,epoch=0,mode='field',gate=false,selectionHash=null;
 let field=initialProgress(),preview=initialProgress(),storageKey='',storageAvailable=true;
+const guestMode=()=>document.body.dataset.hostedAccount==='guest';
+const guestLimit=3,guestKey='stellardetect:guest-verdicts';let guestCount=0;try{guestCount=Math.min(guestLimit,Math.max(0,Number(localStorage.getItem(guestKey)||0)||0));}catch{}
+const guestLeft=()=>Math.max(0,guestLimit-guestCount);
 let dispatchXP=0,account=false,fieldDay=utcDay(),fieldReady=false,filing=false,fieldFailure='',legacyCount=0;
 const unlocked=(cases,i,p)=>isUnlocked(cases,i,p)||(freeSandbox&&mode==='field');
 const progress=()=>mode==='field'?field:preview;
@@ -24,7 +27,7 @@ async function fieldApi(path='campaign',body){
 }
 function applyField(d){if(!d.progress||!d.day)throw Error('Field record unavailable.');account=d.signedIn;fieldDay=d.day;field=d.progress;fieldReady=true;fieldFailure='';if(!account)mode='preview';}
 async function syncField(){try{applyField(await fieldApi());return true;}catch(e){fieldFailure=e.message;fieldReady=false;return false;}}
-function available(){return (mode==='preview'||(freeSandbox&&fieldReady))?Infinity:fieldReady?availableTickets(field,fieldDay):0;}
+function available(){return mode==='preview'&&guestMode()?guestLeft():(mode==='preview'||(freeSandbox&&fieldReady))?Infinity:fieldReady?availableTickets(field,fieldDay):0;}
 function announce(text){$('announcer').textContent=text;}
 function refreshStats(reason=''){
  const p=progress(),xp=totalXP(p),r=rankFor(xp),total=manifest.cases.length,closed=Object.keys(p.records).length,correct=Object.values(p.records).filter(x=>x.correct).length,tickets=available();
@@ -38,15 +41,16 @@ function refreshStats(reason=''){
  $('tickets').textContent=tickets===Infinity?'∞':tickets;$('ticketLabel').textContent=tickets===Infinity?(mode==='preview'?' preview verdicts':' test verdicts'):' of '+DAILY_TICKETS+' available';
  $('ticketPips').innerHTML=Array.from({length:DAILY_TICKETS},(_,i)=>'<span class="ticket '+(tickets===Infinity||i<tickets?'available':'used')+'"></span>').join('');
  $('passDate').textContent=mode==='preview'?'Preview':fieldDay+' UTC';
- $('pass').querySelector('.countdown-line').hidden=tickets===Infinity;
- $('passNote').textContent=tickets===Infinity?(mode==='preview'?'No daily limit. Separate preview record.':'No daily limit for this test record.'):!fieldReady?'Bureau service unavailable.':tickets?'Renews at midnight UTC. Archive review is free.':'Pass spent. Next pass at midnight UTC.';
- $('modeDescription').textContent=mode==='preview'?'Unlimited practice · separate from ranked account XP.':fieldReady?(isSandbox?'Isolated test record · no live account XP or tickets affected.':'Account record · tickets, XP and verdicts verified by Bureau Control.'):'Bureau Control could not load. No ticket or XP will be changed.';
+ $('pass').querySelector('.countdown-line').hidden=tickets===Infinity||guestMode();
+ $('passNote').textContent=guestMode()?'Guest trial · '+guestLeft()+' of 3 practice verdicts left. Sign in to keep playing.':tickets===Infinity?(mode==='preview'?'No daily limit. Separate preview record.':'No daily limit for this test record.'):!fieldReady?'Bureau service unavailable.':tickets?'Renews at midnight UTC. Archive review is free.':'Pass spent. Next pass at midnight UTC.';
+ $('modeDescription').textContent=mode==='preview'?(guestMode()?'Guest practice · '+guestLeft()+' verdicts remaining.':'Unlimited practice · separate from ranked account XP.'):fieldReady?(isSandbox?'Isolated test record · no live account XP or tickets affected.':'Account record · tickets, XP and verdicts verified by Bureau Control.'):'Bureau Control could not load. No ticket or XP will be changed.';
  if(legacyCount&&mode==='field'&&!Object.keys(field.records).length)$('modeDescription').insertAdjacentHTML('beforeend',' Your previous device record is preserved under Campaign preview.');
  if(!account){$('modeDescription').insertAdjacentHTML('beforeend',' <a href="/signin-with-chatgpt?return_to=%2F" target="_top">Sign in to use field passes.</a>');}
  if(fieldFailure)$('modeDescription').insertAdjacentHTML('beforeend',' <button type="button" class="reject" id="retryField">Reconnect to bureau</button>');
  $('retryField')?.addEventListener('click',async()=>{if(await syncField()){mode=account?'field':'preview';openCase(firstUnreviewed());}else refreshStats();});
  document.querySelectorAll('[data-mode]').forEach(b=>(b.setAttribute('aria-pressed',String(b.dataset.mode===mode)),b.disabled=filing||(b.dataset.mode==='field'&&(!account||!fieldReady))));
- $('resetPreview').hidden=mode!=='preview';
+ $('resetPreview').hidden=mode!=='preview'||guestMode();
+ if(guestMode())document.dispatchEvent(new CustomEvent('orbit:guest-limit',{detail:{remaining:guestLeft()}}));
  renderCareer();
  if(reason==='verdict'){
   for(const el of [$('xp'),$('rank'),$('streak'),$('ticketPips')]){el.classList.remove('ticket-change');void el.offsetWidth;el.classList.add('ticket-change');}
@@ -121,7 +125,8 @@ function render(reason=''){
  '<aside class="invoice"><h3>'+(c.mode==='trail'?'Route intelligence':'Merchant invoice')+'</h3><span class="invoice-note">Fictional scenario record</span><div class="invoice-amount">'+esc(e.amount)+'<small>'+esc(e.asset)+'</small></div><div class="facts"><div class="field"><span>Order memo</span><strong>'+esc(e.memo)+'</strong></div>'+
  (e.issuer?address(e.issuer,'Authorized issuer'):'')+(e.from?address(e.from,'Starting sender'):'')+address(e.to,'Expected recipient: '+c.shop)+'</div></aside></article>';
  let html='';
- if(gate)html='<section class="shift-closed case-enter"><div class="gate-symbol" aria-hidden="true">✓</div><h2>Field shift complete.</h2><p>Your field tickets are unavailable. The next pass arrives at midnight UTC. Completed case files remain available; reconnect if the bureau is offline.</p><div class="gate-actions"><button type="button" class="reject" data-action="retry">Check field pass</button><button type="button" class="primary" data-action="preview">Open campaign preview</button></div><small>Preview has a separate score and does not spend field tickets.</small></section>';
+ if(gate&&guestMode())html='<section class="shift-closed case-enter"><div class="gate-symbol" aria-hidden="true">✓</div><h2>Guest trial complete</h2><p>Create a verified investigator account to continue the campaign, earn real career XP and enter the daily dispatch. You can still review your completed practice cases.</p><div class="gate-actions"><a class="primary" href="/auth?mode=register">Create account</a><a class="reject" href="/auth">Sign in</a></div></section>';
+ else if(gate)html='<section class="shift-closed case-enter"><div class="gate-symbol" aria-hidden="true">✓</div><h2>Field shift complete.</h2><p>Your field tickets are unavailable. The next pass arrives at midnight UTC. Completed case files remain available; reconnect if the bureau is offline.</p><div class="gate-actions"><button type="button" class="reject" data-action="retry">Check field pass</button><button type="button" class="primary" data-action="preview">Open campaign preview</button></div><small>Preview has a separate score and does not spend field tickets.</small></section>';
  else if(loading)html='<section class="loading-panel" role="status"><span class="loading-indicator" aria-hidden="true"></span><h2>Checking the ledger</h2><p>Retrieving verified Stellar testnet payments.</p></section>';
  else if(error)html='<section class="loading-panel"><h2>Evidence unavailable</h2><p class="error-message">'+esc(error)+'</p><p>No testnet records were substituted, and no ticket was spent.</p><button type="button" class="primary" data-action="retry">Retry evidence lookup</button></section>';
  else{
@@ -176,7 +181,7 @@ workspace.addEventListener('click',async e=>{
       try{applyField(await fieldApi('campaign/submit',{day:fieldDay,caseId:c.id,selected:[...selected]}));}
       catch(err){await syncField();if(!field.records[c.id])throw err;}
       selected=field.records[c.id].selected;
-     }else{const v=verdict(receipts,c,selected);preview=recordVerdict(p,c,{...v,selected},'preview',utcDay());}
+     }else{if(guestMode()&&guestLeft()<=0){gate=true;render();return;}const v=verdict(receipts,c,selected);preview=recordVerdict(p,c,{...v,selected},'preview',utcDay());if(guestMode()){guestCount++;try{localStorage.setItem(guestKey,String(guestCount));gameStorage.setItem(storageKey,JSON.stringify(preview));}catch{}}}
      filing=false;render('verdict');$('result')?.focus({preventScroll:true});$('result')?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});const record=progress().records[c.id];announce((record.correct?'Case solved.':'Case reviewed.')+' '+record.award+' XP awarded.');
     }catch(err){filing=false;render();announce(err.message);workspace.insertAdjacentHTML('beforeend','<p class="error-message" role="alert">'+esc(err.message)+'</p>');}
    }break;

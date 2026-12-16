@@ -1,17 +1,17 @@
-# Stellar Detect — Orbit Bureau
+# StellarDetect — Orbit Bureau
 
 **Learn to trust the ledger, not the receipt.**
 
-Stellar Detect is a game-based blockchain forensics academy. Players act as digital payment detectives, matching real, originally generated Stellar testnet records against fictional merchant invoices, identifying misleading claims, reconstructing split payments and tracing funds across accounts. It develops practical transaction-verification habits instead of teaching blockchain vocabulary alone.
+StellarDetect is a game-based blockchain forensics academy. Players act as digital payment detectives, matching real, originally generated Stellar testnet records against fictional merchant invoices, identifying misleading claims, reconstructing split payments and tracing funds across accounts. It develops practical transaction-verification habits instead of teaching blockchain vocabulary alone.
 
-[Play the live game](https://stellar-detect.onrender.com/) · [Original on-chain evidence](EVIDENCE.md) · [Architecture](#architecture) · [Run locally](#run-locally)
+[Current live demo](https://stellar-detect.onrender.com/) · [Original on-chain evidence](EVIDENCE.md) · [Architecture](#architecture) · [Run locally](#run-locally)
 
 Built for **Stellar Hacks: Full Orbit**, December 2026.
 
 ## Three-minute judge walkthrough
 
 1. Open the live game. As a guest, choose **Campaign preview** and solve the first case. Expand **Inspect on-chain record** to check the transaction directly on Horizon testnet.
-2. Continue through the eight-case campaign. The tasks progress from memo/amount mismatches to replay, incomplete installments, trace ordering, and same-code different-issuer tokens.
+2. Sign in to continue through the eight-case campaign after three guest verdicts. The tasks progress from memo/amount mismatches to replay, incomplete installments, trace ordering, and same-code different-issuer tokens.
 3. Explore **Daily dispatch**: distinct question formats, one ranked submission per UTC day, limited field assistance, answer review after rollover, and server-authoritative points. Create an investigator account to retain your ranked record.
 4. Open **Special operations** for the original testnet multi-step investigation. Use the in-context field guide or the detective partner for explanations without a direct answer.
 5. Open **Judge case lab**, sign in, choose a scenario and generate a genuinely new investigation. The service funds temporary testnet accounts, signs new payments, submits them to Horizon, fetches the receipts and refuses to serve a case unless it is uniquely solvable and all evidence is verified. No wallet or real money is required.
@@ -50,25 +50,29 @@ npm ci
 npm run start:hosted
 ```
 
-This starts an independent Node HTTP server serving the complete game and its real Stellar testnet API. With no configured public origin, it listens only on loopback. It uses real per-user investigator accounts with salted scrypt password hashes and opaque, server-stored sessions. No wallet or third-party authentication account is required. The guest campaign preview works without registration.
+This runs an independent Node HTTP server, including the game and real Stellar testnet API. Without a public origin it binds only to loopback. New accounts verify a required email using a one-time six-digit code; subsequent logins use email codes rather than passwords. Codes expire in ten minutes, are HMAC-protected at rest, and can be used only once. Repeated sends and attempts are limited. Unique usernames are checked case-insensitively by the database and are used on the leaderboard. Emails stay private. Guests can file three practice verdicts on their browser; no guest practice XP is awarded to ranked accounts.
 
-Copy `.env.example` to `.env` for local configuration. The real `.env` is ignored by Git; only the safe template is committed. On Render, configure secrets in the service's Environment settings, not the Git repository.
-
-Deploy as a **Node web service** from the root of this GitHub repository, branch main. Build command: `npm ci`. Start command: `npm run start:hosted`. Health check: `/healthz`. Node version is pinned in `.node-version`; Render provides PORT and RENDER_EXTERNAL_URL. On another provider, set PUBLIC_ORIGIN to its exact HTTPS origin.
+Copy the safe `.env.example` to `.env`. The actual .env is ignored by Git. Configure credentials only in Render Environment settings. Deploy a Node web service with build command `npm ci`, start command `npm run start:hosted`, health check `/healthz`. Node is pinned in .node-version. The previous demo's unverified username/password accounts cannot be transferred into verified identities automatically.
 
 | Environment variable | Purpose |
 |---|---|
-| PORT | Host-supplied port; defaults to 4173 locally |
-| PUBLIC_ORIGIN | Public HTTPS origin; unnecessary on Render |
-| ORBIT_DB_PATH | SQLite file outside public assets |
-| ORBIT_PERSISTENT_STORAGE | Set to 1 only when the DB path is on durable storage |
-| ORBIT_ADMIN_ACTIVATION_HASH | Optional SHA-256 hash for one-time operator activation |
-| ORBIT_AUTO_PREPARE | Set 0 to disable background preparation, defaults to enabled |
-| OPENAI_API_KEY / OPENAI_PARTNER_MODEL | Optional enhancement; not needed for the built-in partner |
+| PUBLIC_ORIGIN | Exact public HTTPS origin; unnecessary on Render |
+| ORBIT_DB_PATH | Local SQLite file outside public assets |
+| TURSO_DATABASE_URL / TURSO_AUTH_TOKEN | Optional persistent external libSQL database; configure both |
+| ORBIT_PERSISTENT_STORAGE | Set to 1 only for a local DB on a confirmed durable disk; external DB automatically reports durable |
+| ORBIT_EMAIL_PROVIDER | brevo or resend |
+| ORBIT_EMAIL_FROM | Provider-approved sending email address |
+| BREVO_API_KEY / RESEND_API_KEY | Secret provider key, matching selected provider |
+| ORBIT_OTP_SECRET | Random secret of at least 32 characters; generate with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` |
+| ORBIT_ADMIN_EMAIL | Owner's private email; admin access requires verified ownership |
+| ORBIT_AUTO_PREPARE | Set 0 to disable background preparation; defaults to enabled |
+| OPENAI_API_KEY / OPENAI_PARTNER_MODEL | Optional model enhancement |
 
-For operator access, run `npm run admin:code` privately, store only the generated **hash** in the deployment environment, and retain the activation code privately. Register an investigator account and enter the code once in Bureau Control. Never commit passwords, activation codes or actual .env files. Without the activation hash, public Bureau Control stays inaccessible.
+**Free persistent hosting setup:** Create a Turso cloud database; copy the libsql URL and create a database token. Add both to Render, not the repository. The SQLite-compatible remote adapter uses parameterized queries and atomic transactional batches. Migrations execute at application startup. If either variable is missing or the database cannot connect, the host fails rather than silently falling back to ephemeral SQLite.
 
-The free judging instance uses ephemeral SQLite; account progress can reset when it sleeps/restarts or redeploys. Use a persistent disk for durable production records. The standalone app is not a full production identity provider and has no password recovery in demo mode. The foundry runs on demand and prepares the next day's dispatch while the server is awake; it does not pretend to run while free hosting sleeps.
+**Real email codes:** create a Brevo account and verify an approved sender; configure the Brevo transactional-email API key and sender address. Resend is also supported but generally requires a verified domain. Configure the private OTP secret, and set the owner email as ORBIT_ADMIN_EMAIL. No email address, inbox code, API key, or DB token belongs in Git. Sign in with the registered email; owner permissions are determined by verified server identity, never an unverified form entry. Do not enable email registration for public users until durable storage is connected. With missing email credentials, sign-in explicitly reports unavailable and guest preview remains accessible. The delivery transport should be verified with a real inbox before submission.
+
+Check `/healthz` for `emailAuth` and `persistentStorage`. The foundry runs on demand and prepares the next day's dispatch while the server is awake; it does not pretend to run while free hosting sleeps. Free external database and email usage limits still apply.
 
 ```bash
 node scripts/smoke-hosted.mjs
@@ -87,7 +91,7 @@ This local integration test verifies independent signup and session rotation, pr
 | `lib/orbit-api.mjs`, `lib/director.mjs`, `lib/operator.mjs`, `lib/sandbox.mjs` | Server-side gameplay, identities, permissions, authoritative records and isolated operator QA |
 | `drizzle/` | SQL schema migrations |
 | `server.mjs` | Portable local-only HTTP and SQLite adapter |
-| `hosted-server.mjs`, `lib/standalone-auth.mjs` | Independent public Node host and cookie-based account authentication |
+| `hosted-server.mjs`, `lib/email-code-auth.mjs`, `lib/hosted-db.mjs` | Independent public Node host, verified email accounts and persistent database adapter |
 | `app/`, `worker/`, `deployment/` | Hosted adapter and original deployment dependency manifests; hosted auth, secret bindings, scheduler and database must be configured by the deployment operator |
 | `tests/`, `scripts/`, `evidence/` | Tests, verification and generation utilities, standalone original fresh-case proof |
 
