@@ -1,0 +1,38 @@
+name: Prepare next Field Test
+on:
+  schedule:
+    - cron: '17 5,13,20 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: field-test-foundry
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      APP: https://stellardetect.onrender.com
+    steps:
+      - name: Queue and verify the next UTC dossier
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Wake the free host only for real preparation work, not keep-alive traffic.
+          for n in {1..12}; do
+            if curl -fsS --max-time 30 "$APP/healthz" | jq -e '.status == "ok"' >/dev/null; then break; fi
+            sleep 12
+          done
+          check() {
+            curl -fsS --max-time 30 "$APP/api/orbit/foundry/status" | jq -e '.next.ready == true and .next.fresh == true' >/dev/null
+          }
+          if check; then echo "Next verified dossier already queued."; exit 0; fi
+          # This endpoint performs only idempotent server-selected preparation.
+          curl -fsS --max-time 240 -X POST "$APP/api/orbit/foundry/prepare" \
+            -H "Origin: $APP" -H 'Content-Type: application/json' -d '{}' >/dev/null || true
+          for n in {1..18}; do
+            if check; then echo "Next verified dossier is ready."; exit 0; fi
+            sleep 15
+          done
+          echo "Fresh verification is not ready. The automated retry schedule and verified reserve remain available." >&2
+          exit 1
