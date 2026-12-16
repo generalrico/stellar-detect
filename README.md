@@ -60,7 +60,9 @@ Copy the safe `.env.example` to `.env`. The actual .env is ignored by Git. Confi
 | ORBIT_DB_PATH | Local SQLite file outside public assets |
 | TURSO_DATABASE_URL / TURSO_AUTH_TOKEN | Optional persistent external libSQL database; configure both |
 | ORBIT_PERSISTENT_STORAGE | Set to 1 only for a local DB on a confirmed durable disk; external DB automatically reports durable |
-| ORBIT_EMAIL_PROVIDER | brevo or resend |
+| GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET | Web OAuth client from Google Auth Platform; server validates identity tokens |
+| ORBIT_EMAIL_LOGIN_ENABLED | Set 1 only to also offer email OTP when Google login is configured; off by default |
+| ORBIT_EMAIL_PROVIDER | Optional: brevo or resend, only for email OTP |
 | ORBIT_EMAIL_FROM | Provider-approved sending email address |
 | BREVO_API_KEY / RESEND_API_KEY | Secret provider key, matching selected provider |
 | ORBIT_OTP_SECRET | Random secret of at least 32 characters; generate with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` |
@@ -70,9 +72,11 @@ Copy the safe `.env.example` to `.env`. The actual .env is ignored by Git. Confi
 
 **Free persistent hosting setup:** Create a Turso cloud database; copy the libsql URL and create a database token. Add both to Render, not the repository. The SQLite-compatible remote adapter uses parameterized queries and atomic transactional batches. Migrations execute at application startup. If either variable is missing or the database cannot connect, the host fails rather than silently falling back to ephemeral SQLite.
 
-**Real email codes:** create a Brevo account and verify an approved sender; configure the Brevo transactional-email API key and sender address. Resend is also supported but generally requires a verified domain. Configure the private OTP secret, and set the owner email as ORBIT_ADMIN_EMAIL. No email address, inbox code, API key, or DB token belongs in Git. Sign in with the registered email; owner permissions are determined by verified server identity, never an unverified form entry. Do not enable email registration for public users until durable storage is connected. With missing email credentials, sign-in explicitly reports unavailable and guest preview remains accessible. The delivery transport should be verified with a real inbox before submission.
+**Google sign-in (recommended):** Create a Google Auth Platform project with External audience and a Web application OAuth client. The authorized origin is your deployed HTTPS origin, and the authorized redirect URI is `<origin>/auth/google/callback`. Use only basic identity scopes (`openid`, `email`). Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on the server, and configure `ORBIT_ADMIN_EMAIL` to the owner's verified Google email. The first sign-in asks for a unique public investigator username; subsequent sign-ins keep the same account and progress. Google Gmail and verified Workspace identities are supported. The app uses authorization-code flow with state, PKCE, nonce and server-side token validation; it does not retain Google tokens or access Gmail. See `/privacy` for the account data notice. A custom email-sending domain is not needed for this flow, though Google's production branding and verification policies still apply.
 
-Check `/healthz` for `emailAuth` and `persistentStorage`. The foundry runs on demand and prepares the next day's dispatch while the server is awake; it does not pretend to run while free hosting sleeps. Free external database and email usage limits still apply.
+**Optional email codes:** create a Brevo account and verify an approved sender; configure its transactional API key and sender address. Resend is also supported. Configure the private OTP secret. When Google is configured, email OTP is disabled by default; set `ORBIT_EMAIL_LOGIN_ENABLED=1` only if the email transport is working. For Google-only login you can remove `ORBIT_EMAIL_PROVIDER`, `ORBIT_EMAIL_FROM`, `BREVO_API_KEY`, `RESEND_API_KEY` and `ORBIT_OTP_SECRET` after testing. Do not place email addresses, inbox codes, client secrets, API keys or DB tokens in Git. Owner permissions are determined by verified server identity, never a form entry. Do not enable public accounts without durable storage. Guest preview is still available if neither provider is configured.
+
+Check `/healthz` for `googleAuth`, `emailAuth` and `persistentStorage`. The foundry runs on demand and prepares the next day's dispatch while the server is awake; it does not pretend to run while free hosting sleeps. Free external database and provider usage limits still apply.
 
 ```bash
 node scripts/smoke-hosted.mjs
