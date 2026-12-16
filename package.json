@@ -1,0 +1,19 @@
+{
+  "name": "stellar-detect",
+  "version": "1.0.0",
+  "description": "Blockchain investigation game on Stellar testnet",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node scripts/verify-original.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "14.6.1"
+  }
+}

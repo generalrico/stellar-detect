@@ -1,0 +1,73 @@
+{
+  "title": "The missing installment",
+  "story": "A merchant received several transfers for one order. Select exactly two payments that settle the invoice. Both must have the correct memo and recipient.",
+  "scenario": "split",
+  "mode": "split",
+  "count": 2,
+  "expected": {
+    "amount": "27",
+    "asset": "XLM",
+    "issuer": null,
+    "to": "GDN6SZYXSEOH2DVM64EL7QHVOSY7SUSMMYYUGQZBB5SQJOZAMGA22EWN",
+    "memo": "ORBIT-98A5E62FBBD3"
+  },
+  "usedHashes": [],
+  "hashes": [
+    "d116605f1cb79645e3d4ffaeee581b751a56988b03496ba50623aef10e8cbb7e",
+    "e2ba50e89931ff7339364292dbaf3337c7dafe238ac5e49e85927113052c5f45",
+    "cc44ad530abd249b61dfcf239f83b1391495776962f31f1d1dd7a161689b3bf5",
+    "3d7a92a01b1cc0a1003cababaed59d1d79e9e469eaf7cbf5dceffae8d66f4235"
+  ],
+  "receipts": [
+    {
+      "hash": "d116605f1cb79645e3d4ffaeee581b751a56988b03496ba50623aef10e8cbb7e",
+      "amount": "15.0000000",
+      "memo": "ORBIT-98A5E62FBBD3",
+      "to": "GDN6SZYXSEOH2DVM64EL7QHVOSY7SUSMMYYUGQZBB5SQJOZAMGA22EWN",
+      "from": "GBWMX7TAUJJNB6G67H7X2RR23733FYCVE7JJG4WK5MUHRZLBITBJPW7V",
+      "asset": "XLM",
+      "issuer": null,
+      "ledger": 6283552,
+      "createdAt": "2026-12-16T17:16:54Z",
+      "url": "https://horizon-testnet.stellar.org/transactions/d116605f1cb79645e3d4ffaeee581b751a56988b03496ba50623aef10e8cbb7e"
+    },
+    {
+      "hash": "e2ba50e89931ff7339364292dbaf3337c7dafe238ac5e49e85927113052c5f45",
+      "amount": "12.0000000",
+      "memo": "ORBIT-98A5E62FBBD3",
+      "to": "GDN6SZYXSEOH2DVM64EL7QHVOSY7SUSMMYYUGQZBB5SQJOZAMGA22EWN",
+      "from": "GBWMX7TAUJJNB6G67H7X2RR23733FYCVE7JJG4WK5MUHRZLBITBJPW7V",
+      "asset": "XLM",
+      "issuer": null,
+      "ledger": 6283551,
+      "createdAt": "2026-12-16T17:16:49Z",
+      "url": "https://horizon-testnet.stellar.org/transactions/e2ba50e89931ff7339364292dbaf3337c7dafe238ac5e49e85927113052c5f45"
+    },
+    {
+      "hash": "cc44ad530abd249b61dfcf239f83b1391495776962f31f1d1dd7a161689b3bf5",
+      "amount": "13.0000000",
+      "memo": "ORBIT-98A5E62FBBD3-X",
+      "to": "GDN6SZYXSEOH2DVM64EL7QHVOSY7SUSMMYYUGQZBB5SQJOZAMGA22EWN",
+      "from": "GBWMX7TAUJJNB6G67H7X2RR23733FYCVE7JJG4WK5MUHRZLBITBJPW7V",
+      "asset": "XLM",
+      "issuer": null,
+      "ledger": 6283554,
+      "createdAt": "2026-12-16T17:17:04Z",
+      "url": "https://horizon-testnet.stellar.org/transactions/cc44ad530abd249b61dfcf239f83b1391495776962f31f1d1dd7a161689b3bf5"
+    },
+    {
+      "hash": "3d7a92a01b1cc0a1003cababaed59d1d79e9e469eaf7cbf5dceffae8d66f4235",
+      "amount": "27.0000000",
+      "memo": "ORBIT-98A5E62FBBD3",
+      "to": "GDNY4DYGDNWSJ43UW4PXODUPWQNAGPHIKXMFX3MEK2DNK7C7XFXWQRLP",
+      "from": "GBWMX7TAUJJNB6G67H7X2RR23733FYCVE7JJG4WK5MUHRZLBITBJPW7V",
+      "asset": "XLM",
+      "issuer": null,
+      "ledger": 6283553,
+      "createdAt": "2026-12-16T17:16:59Z",
+      "url": "https://horizon-testnet.stellar.org/transactions/3d7a92a01b1cc0a1003cababaed59d1d79e9e469eaf7cbf5dceffae8d66f4235"
+    }
+  ],
+  "setupHash": "b078171b3e7272c534cfc063daf39f977a26e188ee934b8c61017f5c5cdbb68b",
+  "verifiedAt": "2026-12-16T17:17:08.970Z"
+}

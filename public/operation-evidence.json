@@ -1,0 +1,179 @@
+{
+  "id": "operation-blackout-v1",
+  "network": "testnet",
+  "verifiedAt": "2026-12-16T10:43:33.847Z",
+  "route": {
+    "mode": "trail",
+    "count": 2,
+    "usedHashes": [],
+    "expected": {
+      "from": "GBQPEGUFJL56BDFKF6JYLITTZPN5WOXHGJRSTHBUVQFGQYNRDK7VXB6X",
+      "to": "GDYNA4XLSRDHGTIQZ2YAQHPNJGUHPL5JLDGVTZJKLHG7R35QTS4VEJQL",
+      "amount": "37",
+      "memo": "ORB-44E3756D-TRACE",
+      "asset": "XLM",
+      "issuer": null
+    },
+    "receipts": [
+      {
+        "hash": "13c19b2a37af301bb516b4a6fe0041ffe11d62dab6845137593dd56c498aac7c",
+        "amount": "37.0000000",
+        "memo": "ORB-44E3756D-TRACE",
+        "to": "GBNW3VN6RQBANBKS6DJJPFBJV5HTFUYFZSGGN6VFHZDA42QVWIOC4U7P",
+        "from": "GBQPEGUFJL56BDFKF6JYLITTZPN5WOXHGJRSTHBUVQFGQYNRDK7VXB6X",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278822,
+        "createdAt": "2026-12-16T10:42:44Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/13c19b2a37af301bb516b4a6fe0041ffe11d62dab6845137593dd56c498aac7c"
+      },
+      {
+        "hash": "49807434b0fdd17dd1b71ce5e2b90d8055f29cef7a3c70baf1a6b963bad6f989",
+        "amount": "37.0000000",
+        "memo": "ORB-44E3756D-TRACE",
+        "to": "GATAQIHGIS3NPC57EE4M5BJFMMA4AZ57XVJCK3OIOFB3DNE3VEMNTGA7",
+        "from": "GBQPEGUFJL56BDFKF6JYLITTZPN5WOXHGJRSTHBUVQFGQYNRDK7VXB6X",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278824,
+        "createdAt": "2026-12-16T10:42:54Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/49807434b0fdd17dd1b71ce5e2b90d8055f29cef7a3c70baf1a6b963bad6f989"
+      },
+      {
+        "hash": "e6952db8c99eafff75c3acbdbae51b51444a9185c03b65f1faa06008fb46df17",
+        "amount": "37.0000000",
+        "memo": "ORB-44E3756D-TRACE",
+        "to": "GDYNA4XLSRDHGTIQZ2YAQHPNJGUHPL5JLDGVTZJKLHG7R35QTS4VEJQL",
+        "from": "GBNW3VN6RQBANBKS6DJJPFBJV5HTFUYFZSGGN6VFHZDA42QVWIOC4U7P",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278826,
+        "createdAt": "2026-12-16T10:43:04Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/e6952db8c99eafff75c3acbdbae51b51444a9185c03b65f1faa06008fb46df17"
+      },
+      {
+        "hash": "63aabfeb5381b6edf132ddc41d247d3b9c091b0739cb66044cd980e8ad5f4dbe",
+        "amount": "37.0000000",
+        "memo": "ORB-44E3756D-TRACE",
+        "to": "GBQPEGUFJL56BDFKF6JYLITTZPN5WOXHGJRSTHBUVQFGQYNRDK7VXB6X",
+        "from": "GATAQIHGIS3NPC57EE4M5BJFMMA4AZ57XVJCK3OIOFB3DNE3VEMNTGA7",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278827,
+        "createdAt": "2026-12-16T10:43:09Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/63aabfeb5381b6edf132ddc41d247d3b9c091b0739cb66044cd980e8ad5f4dbe"
+      },
+      {
+        "hash": "a27bd61e9c412640e23a1a2d4a52d534590dbd01c05c515b690243de23c82473",
+        "amount": "37.0000000",
+        "memo": "ORB-44E3756D-TRACEX",
+        "to": "GDYNA4XLSRDHGTIQZ2YAQHPNJGUHPL5JLDGVTZJKLHG7R35QTS4VEJQL",
+        "from": "GATAQIHGIS3NPC57EE4M5BJFMMA4AZ57XVJCK3OIOFB3DNE3VEMNTGA7",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278829,
+        "createdAt": "2026-12-16T10:43:19Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/a27bd61e9c412640e23a1a2d4a52d534590dbd01c05c515b690243de23c82473"
+      },
+      {
+        "hash": "b6d0d0af9db84180ae9e2a2be6a4f72aef5adc1b33d06e49babfdea8a8c85769",
+        "amount": "35.0000000",
+        "memo": "ORB-44E3756D-TRACE",
+        "to": "GDYNA4XLSRDHGTIQZ2YAQHPNJGUHPL5JLDGVTZJKLHG7R35QTS4VEJQL",
+        "from": "GBQPEGUFJL56BDFKF6JYLITTZPN5WOXHGJRSTHBUVQFGQYNRDK7VXB6X",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278831,
+        "createdAt": "2026-12-16T10:43:29Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/b6d0d0af9db84180ae9e2a2be6a4f72aef5adc1b33d06e49babfdea8a8c85769"
+      }
+    ],
+    "setupHash": "6d8a07a5217558f72b90fbd29e380e2440eb3f1248e9fa75d808849e8af50043",
+    "accounts": [
+      "GBQPEGUFJL56BDFKF6JYLITTZPN5WOXHGJRSTHBUVQFGQYNRDK7VXB6X",
+      "GBNW3VN6RQBANBKS6DJJPFBJV5HTFUYFZSGGN6VFHZDA42QVWIOC4U7P",
+      "GATAQIHGIS3NPC57EE4M5BJFMMA4AZ57XVJCK3OIOFB3DNE3VEMNTGA7",
+      "GDYNA4XLSRDHGTIQZ2YAQHPNJGUHPL5JLDGVTZJKLHG7R35QTS4VEJQL"
+    ]
+  },
+  "vault": {
+    "mode": "split",
+    "count": 2,
+    "usedHashes": [],
+    "expected": {
+      "to": "GA7DNLIA4EB45MWQPRHILUBDAOS63WXJCLHNRKIMM4AZFCYDEBZJ65FV",
+      "amount": "37",
+      "memo": "ORB-44E3756D-VAULT",
+      "asset": "XLM",
+      "issuer": null
+    },
+    "receipts": [
+      {
+        "hash": "2a7acd11bd8086e0f32cdd2ea9d349da8359f5c336b14d70fce14f794cc8142d",
+        "amount": "13.0000000",
+        "memo": "ORB-44E3756D-VAULT",
+        "to": "GA7DNLIA4EB45MWQPRHILUBDAOS63WXJCLHNRKIMM4AZFCYDEBZJ65FV",
+        "from": "GCURADOIYQPBAVX5X3KS4HINJ4XXGGPIAAKTQ3DJHRUGJK2LRO3ONUYP",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278821,
+        "createdAt": "2026-12-16T10:42:39Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/2a7acd11bd8086e0f32cdd2ea9d349da8359f5c336b14d70fce14f794cc8142d"
+      },
+      {
+        "hash": "c21f72aa1ad537c4288483179eeff726099f1d33c820df2d33baf0b3b8258e3d",
+        "amount": "24.0000000",
+        "memo": "ORB-44E3756D-VAULT",
+        "to": "GA7DNLIA4EB45MWQPRHILUBDAOS63WXJCLHNRKIMM4AZFCYDEBZJ65FV",
+        "from": "GCURADOIYQPBAVX5X3KS4HINJ4XXGGPIAAKTQ3DJHRUGJK2LRO3ONUYP",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278822,
+        "createdAt": "2026-12-16T10:42:44Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/c21f72aa1ad537c4288483179eeff726099f1d33c820df2d33baf0b3b8258e3d"
+      },
+      {
+        "hash": "4b190c0c3e66654e88354a3d941b891340745c7c86a5f2d792b388f41c671334",
+        "amount": "9.0000000",
+        "memo": "ORB-44E3756D-VAULT",
+        "to": "GA7DNLIA4EB45MWQPRHILUBDAOS63WXJCLHNRKIMM4AZFCYDEBZJ65FV",
+        "from": "GCURADOIYQPBAVX5X3KS4HINJ4XXGGPIAAKTQ3DJHRUGJK2LRO3ONUYP",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278823,
+        "createdAt": "2026-12-16T10:42:49Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/4b190c0c3e66654e88354a3d941b891340745c7c86a5f2d792b388f41c671334"
+      },
+      {
+        "hash": "6dc3fd1cffc4b5f3cb7052f54766c88cf342563744bf98bc145f1fd0058a4003",
+        "amount": "37.0000000",
+        "memo": "ORB-44E3756D-VAULT",
+        "to": "GCBVF7VTTTAGWFYBAZQLZGFOR7QNTTCLSXBSSXGOQY3DIMAJM7ZWCYR5",
+        "from": "GCURADOIYQPBAVX5X3KS4HINJ4XXGGPIAAKTQ3DJHRUGJK2LRO3ONUYP",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278824,
+        "createdAt": "2026-12-16T10:42:54Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/6dc3fd1cffc4b5f3cb7052f54766c88cf342563744bf98bc145f1fd0058a4003"
+      },
+      {
+        "hash": "8dc6fcb2abaac25e009c364447837f68aed527f445029081833a90ce4eba563c",
+        "amount": "37.0000000",
+        "memo": "ORB-44E3756D-VAULTX",
+        "to": "GA7DNLIA4EB45MWQPRHILUBDAOS63WXJCLHNRKIMM4AZFCYDEBZJ65FV",
+        "from": "GCURADOIYQPBAVX5X3KS4HINJ4XXGGPIAAKTQ3DJHRUGJK2LRO3ONUYP",
+        "asset": "XLM",
+        "issuer": null,
+        "ledger": 6278826,
+        "createdAt": "2026-12-16T10:43:04Z",
+        "url": "https://horizon-testnet.stellar.org/transactions/8dc6fcb2abaac25e009c364447837f68aed527f445029081833a90ce4eba563c"
+      }
+    ],
+    "setupHash": "badfc3a98d931974efe43d684aaff8d7cf75ebaa5b26a1c7b96bdcefde09c072",
+    "accounts": [
+      "GCURADOIYQPBAVX5X3KS4HINJ4XXGGPIAAKTQ3DJHRUGJK2LRO3ONUYP",
+      "GA7DNLIA4EB45MWQPRHILUBDAOS63WXJCLHNRKIMM4AZFCYDEBZJ65FV",
+      "GCBVF7VTTTAGWFYBAZQLZGFOR7QNTTCLSXBSSXGOQY3DIMAJM7ZWCYR5"
+    ]
+  }
+}

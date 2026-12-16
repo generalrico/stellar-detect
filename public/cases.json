@@ -1,0 +1,244 @@
+{
+  "schema": 2,
+  "network": "testnet",
+  "generatedAt": "2026-12-16T00:36:04.732Z",
+  "campaignId": "orbit-campaign-v1",
+  "cases": [
+    {
+      "id": "print-shop",
+      "title": "The print shop",
+      "category": "Memo mismatch",
+      "story": "Three customers claim they paid for a poster order. Find the confirmed receipt that actually matches the invoice.",
+      "shop": "Ink & Paper",
+      "expected": {
+        "to": "GCJXTJFLHIBVCOFDK3CWX5PQBQYA5HEROMD5IWVV32UX2FUEZKE6YO3W",
+        "amount": "12",
+        "memo": "PRINT-81",
+        "asset": "XLM"
+      },
+      "hashes": [
+        "5a6aeb440b1e47f4126ed92df0259ed58f91af729fc80408a2421a7716209b10",
+        "b1f21aa1845cab3aee2750b3ee534365c86cab311d81bc9b9fae7f215f6b10d0",
+        "c12b270951acb651ebc0c596de0064ca9c7c9e611ba7bf2c418e1ce05698036a"
+      ],
+      "usedHashes": [],
+      "mode": "single",
+      "sources": {
+        "5a6aeb440b1e47f4126ed92df0259ed58f91af729fc80408a2421a7716209b10": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7",
+        "b1f21aa1845cab3aee2750b3ee534365c86cab311d81bc9b9fae7f215f6b10d0": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7",
+        "c12b270951acb651ebc0c596de0064ca9c7c9e611ba7bf2c418e1ce05698036a": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7"
+      },
+      "chapter": 1,
+      "difficulty": "Cadet",
+      "xp": 100
+    },
+    {
+      "id": "wrong-turn",
+      "title": "The wrong turn",
+      "category": "Destination check",
+      "story": "A merchant received several payment screenshots for one order. Only the exact amount sent to their account counts.",
+      "shop": "Orbit Market",
+      "expected": {
+        "to": "GBZ2U7IO36RPPWXFJYCPLVUXCXHVJ46B7VUKJIA3MKICTM2SVIK3VAFO",
+        "amount": "42.75",
+        "memo": "MKT-17",
+        "asset": "XLM"
+      },
+      "hashes": [
+        "193a2f79c6b43a3c447f8d325f56f18eb99bf9a7efdf02ccb8cc72b3398c153d",
+        "77c9973815555d04eb413b1f8b063a684f059020949cd7f344673f8a99f9385a",
+        "1bf19392aa6aee4fb135c45fcf3c37f133e5060e972c0589d069245d87321ac1"
+      ],
+      "usedHashes": [],
+      "mode": "single",
+      "sources": {
+        "193a2f79c6b43a3c447f8d325f56f18eb99bf9a7efdf02ccb8cc72b3398c153d": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7",
+        "77c9973815555d04eb413b1f8b063a684f059020949cd7f344673f8a99f9385a": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7",
+        "1bf19392aa6aee4fb135c45fcf3c37f133e5060e972c0589d069245d87321ac1": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7"
+      },
+      "chapter": 1,
+      "difficulty": "Cadet",
+      "xp": 100
+    },
+    {
+      "id": "no-match",
+      "title": "The missing payment",
+      "category": "No valid receipt",
+      "story": "A customer insists their invoice is settled. You may reject every receipt if none matches the invoice exactly.",
+      "shop": "Ink & Paper",
+      "expected": {
+        "to": "GCJXTJFLHIBVCOFDK3CWX5PQBQYA5HEROMD5IWVV32UX2FUEZKE6YO3W",
+        "amount": "35",
+        "memo": "PRINT-90",
+        "asset": "XLM"
+      },
+      "hashes": [
+        "552b965738a8e5b4a27c2d46633bccbbd7ba97282f7067e3622b2ae7f0fb5abe",
+        "13cf4f3ac527ec1eabd83c0bfb7bc922f3ac4ea5c8a8dee54dad3a667e0c53f6"
+      ],
+      "usedHashes": [],
+      "mode": "single",
+      "sources": {
+        "552b965738a8e5b4a27c2d46633bccbbd7ba97282f7067e3622b2ae7f0fb5abe": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7",
+        "13cf4f3ac527ec1eabd83c0bfb7bc922f3ac4ea5c8a8dee54dad3a667e0c53f6": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7"
+      },
+      "chapter": 1,
+      "difficulty": "Cadet",
+      "xp": 100
+    },
+    {
+      "id": "double-dip",
+      "title": "The double dip",
+      "category": "Receipt replay",
+      "story": "A cafe has already fulfilled an order using one of these payment records. Its simulated redemption log flags the receipt. Identify the fresh valid payment.",
+      "shop": "Orbit Cafe",
+      "expected": {
+        "to": "GBZ2U7IO36RPPWXFJYCPLVUXCXHVJ46B7VUKJIA3MKICTM2SVIK3VAFO",
+        "amount": "8",
+        "memo": "CAFE-32",
+        "asset": "XLM"
+      },
+      "hashes": [
+        "bee36db5bcb2d928c7fdbfd1dfa89987a1b5abecd8c6e26bcc9b23e3ae3b72f5",
+        "dbb8b409e8d16485c5720e78c24a93453993e0b5d4b7f101831868d9622ac47e",
+        "76da8780da3c3be0885c8aac03a97b7aa0849c422b132857274e6443caf1f815"
+      ],
+      "usedHashes": [
+        "bee36db5bcb2d928c7fdbfd1dfa89987a1b5abecd8c6e26bcc9b23e3ae3b72f5"
+      ],
+      "mode": "single",
+      "sources": {
+        "bee36db5bcb2d928c7fdbfd1dfa89987a1b5abecd8c6e26bcc9b23e3ae3b72f5": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7",
+        "dbb8b409e8d16485c5720e78c24a93453993e0b5d4b7f101831868d9622ac47e": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7",
+        "76da8780da3c3be0885c8aac03a97b7aa0849c422b132857274e6443caf1f815": "GBC4E4QM4I4VBUXPSLWVN46WGIBJ45MAP4HGX6FQQBWV3GT65M4QHZB7"
+      },
+      "chapter": 2,
+      "difficulty": "Analyst",
+      "xp": 160
+    },
+    {
+      "id": "split-payment",
+      "title": "The fractional alibi",
+      "category": "Split-payment reconstruction",
+      "story": "A customer says two transfers settled a single invoice. Assemble the exact payment from two eligible receipts without counting a different memo.",
+      "shop": "Relay Supplies",
+      "expected": {
+        "to": "GDAHZBWIWL545QGT2UGWGCAX2X4CJ6DKEFZOJGHNODOTH2NJQ3TV6UR6",
+        "amount": "40",
+        "memo": "SPLIT-40",
+        "asset": "XLM"
+      },
+      "mode": "split",
+      "hashes": [
+        "5eadac699fcf46241e79ddbba6f382aa73214f82a8df979125ddbd6b50725c77",
+        "4bd006da5c167cb7225919094931a9aed2b74918dfa79b2e6f930baa8e378a9c",
+        "692e032f58bf5c8eada4342011a7c1e5d987797d5691a8887205987004f619e3",
+        "698fd4783f992c7bb327eb5c8cf6f35d8c2db6d700241188b8fc0703df4d817a"
+      ],
+      "sources": {
+        "5eadac699fcf46241e79ddbba6f382aa73214f82a8df979125ddbd6b50725c77": "GCZVMMXQFD6XAF7IQHB26MAHZ75JESGAPMYYKYUUK2UHMRDWUB5ELWIA",
+        "4bd006da5c167cb7225919094931a9aed2b74918dfa79b2e6f930baa8e378a9c": "GCZVMMXQFD6XAF7IQHB26MAHZ75JESGAPMYYKYUUK2UHMRDWUB5ELWIA",
+        "692e032f58bf5c8eada4342011a7c1e5d987797d5691a8887205987004f619e3": "GCZVMMXQFD6XAF7IQHB26MAHZ75JESGAPMYYKYUUK2UHMRDWUB5ELWIA",
+        "698fd4783f992c7bb327eb5c8cf6f35d8c2db6d700241188b8fc0703df4d817a": "GCZVMMXQFD6XAF7IQHB26MAHZ75JESGAPMYYKYUUK2UHMRDWUB5ELWIA"
+      },
+      "usedHashes": [],
+      "count": 2,
+      "chapter": 2,
+      "difficulty": "Analyst",
+      "xp": 160
+    },
+    {
+      "id": "money-trail",
+      "title": "The vanishing transfer",
+      "category": "Ordered money trail",
+      "story": "A sender claims the shipment deposit passed through one intermediary and reached the merchant. Reconstruct the two recorded payments in chronological order; do not assume this proves the same individual tokens were forwarded.",
+      "shop": "Relay Supplies",
+      "expected": {
+        "from": "GCZVMMXQFD6XAF7IQHB26MAHZ75JESGAPMYYKYUUK2UHMRDWUB5ELWIA",
+        "to": "GDAHZBWIWL545QGT2UGWGCAX2X4CJ6DKEFZOJGHNODOTH2NJQ3TV6UR6",
+        "amount": "27",
+        "memo": "TRAIL-27",
+        "asset": "XLM"
+      },
+      "mode": "trail",
+      "hashes": [
+        "77bcfaab6154169cfd0e68c80d993859822944cdde5fbf48eb2cbecb0f5b7f68",
+        "67a189baabce4f2ba2e41d168e93bc8324bd4cabc5ef664d10dfde073d5d038e",
+        "a01f5fc1b926f69b9618fb28a363635b4a09b4b9f92c43fdefc03081e9165aa0",
+        "c09ef118d884c3f0a0dc18fe540c0a0c77abf50a7e052904dad4b08c3c418dbc"
+      ],
+      "sources": {
+        "77bcfaab6154169cfd0e68c80d993859822944cdde5fbf48eb2cbecb0f5b7f68": "GCZVMMXQFD6XAF7IQHB26MAHZ75JESGAPMYYKYUUK2UHMRDWUB5ELWIA",
+        "67a189baabce4f2ba2e41d168e93bc8324bd4cabc5ef664d10dfde073d5d038e": "GCZVMMXQFD6XAF7IQHB26MAHZ75JESGAPMYYKYUUK2UHMRDWUB5ELWIA",
+        "a01f5fc1b926f69b9618fb28a363635b4a09b4b9f92c43fdefc03081e9165aa0": "GCOR7FC2XADDDXJLUOJQVLAN4MSTBMQL7OTFZWQESPSSG4FYKJVYFNNB",
+        "c09ef118d884c3f0a0dc18fe540c0a0c77abf50a7e052904dad4b08c3c418dbc": "GBTYBROYYTNBZ6HCKMSU6XDOPTDOLI7KKJ72MRLOQUJAFUHUWVX57IGP"
+      },
+      "usedHashes": [],
+      "count": 2,
+      "chapter": 2,
+      "difficulty": "Analyst",
+      "xp": 160
+    },
+    {
+      "id": "asset-double",
+      "title": "The twin token",
+      "category": "Issuer identity",
+      "story": "Two test assets share the NOVA code. The merchant accepts only the issuer specified on its invoice. Find the valid payment. NOVA is a fictional test asset, not a real investment.",
+      "shop": "Nova Market",
+      "expected": {
+        "to": "GDAHZBWIWL545QGT2UGWGCAX2X4CJ6DKEFZOJGHNODOTH2NJQ3TV6UR6",
+        "amount": "25",
+        "memo": "NOVA-25",
+        "asset": "NOVA",
+        "issuer": "GASEMJPRJ3CLZ7JQQCERRFZ2CQRTX4QCCVJ7YABF2F42HBVK5QQHZUC3"
+      },
+      "mode": "single",
+      "hashes": [
+        "fde5550b619fe3a752c3bb5a74c5ca217aec1dea388b3453bde013099673520a",
+        "8a5f4e66061e9cb845d8c0edc63952aa6073ac489e7ee3e7fd6aab24aacdcd21",
+        "5ae0e5f0d14d6b583bdb2b985e639aa00b7c1cebedc31d3808d01200f7eab236"
+      ],
+      "sources": {
+        "fde5550b619fe3a752c3bb5a74c5ca217aec1dea388b3453bde013099673520a": "GDKYANS5ZUFBIY2GB5P2OYBT37RFBAUZH4MLKPKACDY5OLJTDLNGVQYD",
+        "8a5f4e66061e9cb845d8c0edc63952aa6073ac489e7ee3e7fd6aab24aacdcd21": "GASEMJPRJ3CLZ7JQQCERRFZ2CQRTX4QCCVJ7YABF2F42HBVK5QQHZUC3",
+        "5ae0e5f0d14d6b583bdb2b985e639aa00b7c1cebedc31d3808d01200f7eab236": "GCZVMMXQFD6XAF7IQHB26MAHZ75JESGAPMYYKYUUK2UHMRDWUB5ELWIA"
+      },
+      "usedHashes": [],
+      "chapter": 3,
+      "difficulty": "Specialist",
+      "xp": 240
+    },
+    {
+      "id": "final-dossier",
+      "title": "The Nova incident",
+      "category": "Final forensic assembly",
+      "story": "A disputed invoice was paid in two installments. A counterfeit token has the same ticker and a perfect-looking total. Reconstruct the two authorized payments, verifying the issuer as well as the total.",
+      "shop": "Nova Market",
+      "expected": {
+        "to": "GDAHZBWIWL545QGT2UGWGCAX2X4CJ6DKEFZOJGHNODOTH2NJQ3TV6UR6",
+        "amount": "25",
+        "memo": "FINAL-25",
+        "asset": "NOVA",
+        "issuer": "GASEMJPRJ3CLZ7JQQCERRFZ2CQRTX4QCCVJ7YABF2F42HBVK5QQHZUC3"
+      },
+      "mode": "split",
+      "hashes": [
+        "a613bbb1a909c6e57e6f3d410d14e61b354b2d40b119fee76ae244837a440a06",
+        "474fcbb98d4b7bd14575d3d17a621f15f7cf85abca32d637d7141cca213760af",
+        "4f9ea8b461a65ad79fcd8777169c212dccaac9ddac85385090b19894b03ed509",
+        "6b2edf55f9dcc6ca4e19362eb8795a9302f9d31853e2ba1c0f31d43a10d51074"
+      ],
+      "sources": {
+        "a613bbb1a909c6e57e6f3d410d14e61b354b2d40b119fee76ae244837a440a06": "GASEMJPRJ3CLZ7JQQCERRFZ2CQRTX4QCCVJ7YABF2F42HBVK5QQHZUC3",
+        "474fcbb98d4b7bd14575d3d17a621f15f7cf85abca32d637d7141cca213760af": "GDKYANS5ZUFBIY2GB5P2OYBT37RFBAUZH4MLKPKACDY5OLJTDLNGVQYD",
+        "4f9ea8b461a65ad79fcd8777169c212dccaac9ddac85385090b19894b03ed509": "GASEMJPRJ3CLZ7JQQCERRFZ2CQRTX4QCCVJ7YABF2F42HBVK5QQHZUC3",
+        "6b2edf55f9dcc6ca4e19362eb8795a9302f9d31853e2ba1c0f31d43a10d51074": "GASEMJPRJ3CLZ7JQQCERRFZ2CQRTX4QCCVJ7YABF2F42HBVK5QQHZUC3"
+      },
+      "usedHashes": [],
+      "count": 2,
+      "chapter": 3,
+      "difficulty": "Specialist",
+      "xp": 240
+    }
+  ]
+}

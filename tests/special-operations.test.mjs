@@ -1,0 +1,44 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {DatabaseSync} from 'node:sqlite';
+import {validateOperation,freshState,nextRoute,lockPhase,eligibleBin,canSubmit,restoreState,totalVault} from '../public/operation-engine.mjs';
+import {solve} from '../public/engine.mjs';
+import {guideReply} from '../public/partner-guide.mjs';
+import {handleOrbit} from '../lib/orbit-api.mjs';
+import {snapshotLoader} from '../lib/evidence.mjs';
+const evidence=validateOperation(JSON.parse(await readFile(new URL('../public/operation-evidence.json',import.meta.url))));
+const manifest=JSON.parse(await readFile(new URL('../lib/manifest.json',import.meta.url))),snapshot=JSON.parse(await readFile(new URL('../lib/verified-evidence.json',import.meta.url))),loader=snapshotLoader(manifest,snapshot);
+test('new actual evidence supports unique route, sorting, exact vault and recoverable completion',()=>{
+ assert.equal(evidence.route.receipts.length+evidence.vault.receipts.length,11);
+ const route=solve(evidence.route.receipts,evidence.route),vault=solve(evidence.vault.receipts,evidence.vault);
+ let s=freshState();
+ const wrong=evidence.route.receipts.find(r=>r.from===evidence.route.expected.from&&!route.includes(r.hash)&&r.to!==evidence.route.expected.to);
+ s=nextRoute(evidence,s,wrong.hash);s=nextRoute(evidence,s,evidence.route.receipts.find(r=>r.from===wrong.to).hash);s=lockPhase(evidence,s);assert.equal(s.errors,1);assert.equal(s.stage,0);
+ s={...s,route:[]};for(const h of route)s=nextRoute(evidence,s,h);s=lockPhase(evidence,s);assert.equal(s.stage,1);
+ for(const r of evidence.vault.receipts)s.classified[r.hash]=eligibleBin(r,evidence.vault);
+ assert.equal(Object.values(s.classified).filter(x=>x==='eligible').length,3);s=lockPhase(evidence,s);assert.equal(s.stage,2);
+ s.vault=vault;assert.equal(totalVault(evidence,s),370000000n);assert.ok(canSubmit(evidence,s));s=lockPhase(evidence,s);assert.ok(s.completed);assert.deepEqual(restoreState(JSON.stringify(s),evidence),s);assert.equal(restoreState(JSON.stringify({...s,vault:[]}),evidence).stage,0);
+});
+test('guided partner explains evidence without selecting answers or requesting secrets',()=>{
+ assert.match(guideReply('How do I check the issuer?').reply,/issuer account/);
+ assert.match(guideReply('What next?', 'issuer').reply,/full/);
+ assert.match(guideReply('Give me the answer').reply,/won’t select/);
+ assert.match(guideReply('S'+'A'.repeat(55)).reply,/do not paste/);
+});
+test('onboarding saves private survey, pre-fills own name and public board is opt-in and embargoed',async()=>{
+ const sql=new DatabaseSync(':memory:');for(const f of ['0000_orbit_dispatch','0001_orbit_field_assists','0002_orbit_lab','0003_orbit_onboarding'])sql.exec(await readFile(new URL('../drizzle/'+f+'.sql',import.meta.url),'utf8'));
+ const db={prepare(q){let vals=[];return {bind(...a){vals=a;return this;},async first(){return sql.prepare(q).get(...vals)??null;},async all(){return {results:sql.prepare(q).all(...vals)};},async run(){return {meta:{changes:Number(sql.prepare(q).run(...vals).changes)}};}};},async batch(stmts){return Promise.all(stmts.map(s=>s.run()));}};
+ let now=new Date('2026-12-17T10:00:00Z');
+ const req=(path,id,body)=>handleOrbit(new Request('https://test.example/api/orbit/'+path,{method:body===undefined?'GET':'POST',headers:{'oai-authenticated-user-id':id,'oai-authenticated-user-full-name':'Real Investigator','Origin':'https://test.example','Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)})}),db,manifest,{loader,now,verifiedAt:snapshot.verifiedAt});
+ const first=await(await req('onboarding','a')).json();assert.equal(first.onboarded,false);assert.equal(first.suggestedAlias,'Real Investigator');
+ const survey={alias:'OrbitA',experience:'beginner',trading:'never',confidence:2,openBoard:true};
+ assert.equal((await req('onboarding','a',survey)).status,200);
+ assert.equal((await req('onboarding','b',{...survey,alias:'OrbitB',openBoard:false})).status,200);
+ const board=await(await req('public-board','b')).json();assert.equal(board.leaderboard.length,1);assert.equal(board.leaderboard[0].alias,'OrbitA');assert.ok(!('confidence'in board.leaderboard[0]));assert.ok(!JSON.stringify(board).includes('beginner'));assert.equal(board.optedIn,false);
+ const day=await(await req('daily','a')).json();const internal=JSON.parse(sql.prepare('SELECT payload FROM orbit_days WHERE day=?').get(day.requestedDay).payload),answers=Object.fromEntries(internal.questions.map(q=>[q.id,q.answer]));
+ await req('daily/submit','a',{day:day.requestedDay,answers});assert.equal((await(await req('public-board','b')).json()).leaderboard[0].totalScore,0);
+ now=new Date('2026-12-18T00:01:00Z');assert.equal((await(await req('public-board','b')).json()).leaderboard[0].totalScore,300);
+ await req('public-board/preference','a',{openBoard:false});assert.equal((await(await req('public-board','b')).json()).leaderboard.length,0);assert.equal((await(await req('onboarding','a')).json()).onboarded,true);
+ assert.equal((await(await req('partner/status','a')).json()).ai,false);assert.equal((await(await req('partner','a',{question:'what is a memo?'})).json()).mode,'guide');
+});
