@@ -28,9 +28,9 @@ test('production UI locks before response, never locally grades current Field Te
   await import('../public/social-v66.mjs?current-field-test');await settle();
   const ui=element('dispatchView');assert.match(ui.innerHTML,/Field Test · Daily Dispatch/);
   for(let i=0;i<3;i++){for(const id of correct[d.questions[i].id])await click({social:'choose',option:id});if(i<2)await click({social:'next'});}
-  await click({social:'submit'});assert.match(ui.innerHTML,/Submission awaiting confirmation/);assert.doesNotMatch(ui.innerHTML,/Correct answer:|Perfect dispatch|Ranked score recorded/);
+  await click({social:'submit'});assert.match(ui.innerHTML,/Submission awaiting confirmation/);assert.doesNotMatch(ui.innerHTML,/Correct answer:|Perfect dispatch|Ranked score recorded|Detective report/);
   release();await settle();await settle();assert.match(ui.innerHTML,/Retry submission/);assert.doesNotMatch(ui.innerHTML,/Correct answer:/);
-  reject=false;await click({social:'retry-submit'});await settle();assert.equal(posted,2);assert.match(ui.innerHTML,/Dispatch sealed/);assert.doesNotMatch(ui.innerHTML,/Correct answer:|300 pts|Perfect dispatch/);
-  await click({social:'previous-dispatch'});assert.match(ui.innerHTML,/Correct answer:/);assert.match(ui.innerHTML,/Perfect dispatch/);
+  reject=false;await click({social:'retry-submit'});await settle();assert.equal(posted,2);assert.match(ui.innerHTML,/Dispatch sealed/);assert.doesNotMatch(ui.innerHTML,/Correct answer:|300 pts|Perfect dispatch|Detective report/);
+  await click({social:'previous-dispatch'});assert.match(ui.innerHTML,/Correct answer:/);assert.match(ui.innerHTML,/Perfect dispatch/);assert.match(ui.innerHTML,/Detective report/);assert.match(ui.innerHTML,/All investigations correct/);
  }finally{for(const [k,v] of Object.entries(old)){if(v)Object.defineProperty(globalThis,k,v);else delete globalThis[k];}}
 });

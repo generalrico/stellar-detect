@@ -4,23 +4,30 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c111b">
 <meta name="description" content="Compete in the daily Field Test using genuine Stellar testnet records; train with fictional receipts in Campaign.">
-<meta property="og:title" content="StellarDetect — The Orbit Bureau">
+<meta property="og:title" content="StellarDetect">
 <meta property="og:description" content="Open a case, examine the evidence, and file your verdict.">
 <meta property="og:image" content="/assets/share.png">
-<title>StellarDetect — The Orbit Bureau</title>
+<title>StellarDetect</title>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preload" href="/assets/plex-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/styles-v66.css?v=67"><script type="module" src="/app.mjs?v=68"></script><script type="module" src="/social-v66.mjs?v=67"></script>
+<link rel="stylesheet" href="/styles-v66.css?v=69"><script type="module" src="/app.mjs?v=69"></script><script type="module" src="/social-v66.mjs?v=69"></script>
 <script type="module" src="/lab-ui.mjs?v=66"></script><script type="module" src="/clock.mjs"></script>
 <script type="module" src="/operation-ui.mjs?v=66"></script><script type="module" src="/director-ui.mjs?v=65"></script><script type="module" src="/partner-ui.mjs?v=67"></script><script type="module" src="/onboarding-ui.mjs?v=67"></script>
-<script type="module" src="/sandbox-ui.mjs?v=65"></script><script type="module" src="/station-guide.mjs?v=67"></script>
+<script type="module" src="/sandbox-ui.mjs?v=65"></script><script type="module" src="/station-guide.mjs?v=69"></script>
+<script type="module" src="/sidebar.mjs?v=69"></script>
 </head>
 <body>
 <div class="app-shell">
- <aside class="rail">
-  <a class="brand" href="/" aria-label="StellarDetect home"><span class="brand-mark" aria-hidden="true"><i></i></span><span><span class="brand-name">Stellar<span>Detect</span></span><span class="brand-sub">Orbit Bureau</span></span></a>
+ <div class="mobile-topbar" id="mobileTopbar">
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-controls="gameRail" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span>Menu</span></button>
+  <a class="brand mobile-brand" href="/" aria-label="StellarDetect home"><span class="brand-mark" aria-hidden="true"><i></i></span><span class="brand-name">Stellar<span>Detect</span></span></a>
+ </div>
+ <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+ <aside class="rail" id="gameRail" aria-label="Game stations">
+  <button id="navClose" class="nav-close" type="button" aria-label="Close navigation">×</button>
+  <a class="brand" href="/" aria-label="StellarDetect home"><span class="brand-mark" aria-hidden="true"><i></i></span><span><span class="brand-name">Stellar<span>Detect</span></span></span></a>
   <nav class="station-nav" aria-label="Game navigation">
-   <a class="station-link field-main-link" href="#daily" aria-current="location"><span class="nav-icon icon-daily" aria-hidden="true"></span> <span>Field Test<small>Daily dispatch · Main game</small></span></a>
+   <a class="station-link field-main-link" href="#daily" aria-current="location"><span class="nav-icon icon-daily" aria-hidden="true"></span> <span class="field-nav-label">Field Test<small>Daily dispatch</small></span></a>
    <a class="station-link" href="#workspace"><span class="nav-icon icon-target" aria-hidden="true"></span> Campaign practice</a>
    <a class="station-link" href="#career"><span class="nav-icon icon-profile" aria-hidden="true"></span> Investigator record</a>
    <a class="station-link" href="#squads"><span class="nav-icon icon-squad" aria-hidden="true"></span> Leaderboard</a>
@@ -66,7 +73,7 @@
  </main>
 </div>
 <dialog id="assistDialog" class="assist-dialog" aria-labelledby="assistTitle"><header class="assist-dialog-header"><h2 id="assistTitle">Field assist</h2><button class="assist-close" type="button" data-social="hint-close" aria-label="Close field assist">×</button></header><div id="assistContent"></div></dialog>
-<dialog id="onboardingDialog" class="onboarding-dialog" aria-labelledby="onboardTitle"><div class="onboarding-head"><div><h2 id="onboardTitle">Welcome to the Orbit Bureau</h2><p>Tell us a little about your Stellar experience. Your responses are private and never affect your score.</p></div></div><form id="onboardingForm"><label for="onboardAlias">Investigator display name</label><input id="onboardAlias" name="alias" required minlength="2" maxlength="24" autocomplete="nickname" placeholder="Choose an alias"><p class="small-note">You can use a nickname instead of your real name.</p>
+<dialog id="onboardingDialog" class="onboarding-dialog" aria-labelledby="onboardTitle"><div class="onboarding-head"><div><h2 id="onboardTitle">Welcome to StellarDetect</h2><p>Tell us a little about your Stellar experience. Your responses are private and never affect your score.</p></div></div><form id="onboardingForm"><label for="onboardAlias">Investigator display name</label><input id="onboardAlias" name="alias" required minlength="2" maxlength="24" autocomplete="nickname" placeholder="Choose an alias"><p class="small-note">You can use a nickname instead of your real name.</p>
 <fieldset><legend>How familiar are you with Stellar?</legend><div class="onboard-options">
 <label><input required type="radio" name="experience" value="new"><span>Just discovered it</span></label><label><input required type="radio" name="experience" value="beginner"><span>Know the basics</span></label><label><input required type="radio" name="experience" value="intermediate"><span>Use it occasionally</span></label><label><input required type="radio" name="experience" value="advanced"><span>Very familiar</span></label></div></fieldset>
 <fieldset><legend>Have you traded or transferred crypto before?</legend><div class="onboard-options"><label><input required type="radio" name="trading" value="never"><span>Not yet</span></label><label><input required type="radio" name="trading" value="other"><span>Other networks</span></label><label><input required type="radio" name="trading" value="stellar"><span>Stellar only</span></label><label><input required type="radio" name="trading" value="both"><span>Stellar and other networks</span></label></div></fieldset>

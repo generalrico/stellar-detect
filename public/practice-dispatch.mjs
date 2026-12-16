@@ -16,7 +16,7 @@ export function makePracticeDispatch(day=new Date().toISOString().slice(0,10),va
  let plan,expected;
  if(trail){
   const amount=units(14+random(26)),path=count===3?[0,1,2,3]:[0,1,3];
-  plan=[...path.slice(0,-1).map((x,i)=>p(x,path[i+1],amount)),p(0,4,amount),p(4,3,amount,ref+'X'),p(0,3,amount-N)];
+  plan=[...path.slice(0,-1).map((x,i)=>p(x,path[i+1],amount)),p(0,4,amount),p(4,3,amount,ref+'X'),p(0,3,amount-units(1+random(6)))];
   expected={from:accounts[0],to:accounts[3],amount:formatAmount(amount),memo:ref,asset:'XLM',issuer:null};
  }else{
   const parts=Array.from({length:count},()=>units(8+random(12))),sum=parts.reduce((a,b)=>a+b,0n);
