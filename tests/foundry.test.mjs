@@ -6,7 +6,7 @@ import {draftFoundryCase,assembleFreshDispatch} from '../lib/foundry.mjs';
 import {gradeDispatch,publicDispatch} from '../lib/dispatch.mjs';
 import {reviewDispatch} from '../public/dispatch-review.mjs';
 import {explainQuestion} from '../lib/field-assist.mjs';
-import {prepareFreshDay,foundryStatus} from '../lib/foundry-jobs.mjs';
+import {prepareFreshDay,foundryStatus,validateFreshPack} from '../lib/foundry-jobs.mjs';
 import {directorAccess,activateDirector} from '../lib/operator.mjs';
 import {handleOrbit} from '../lib/orbit-api.mjs';
 import {snapshotLoader} from '../lib/evidence.mjs';
@@ -19,7 +19,7 @@ function fixture(day){
  // Local test-only records for procedural puzzle property testing. Never shipped
  // as ledger evidence, deployed as content, or used as production proof.
  const c=draftFoundryCase(day);
- const records=c.plan.map((p,i)=>({hash:String(i+1).padStart(64,'0'),from:c.pk[p.from],to:c.pk[p.to],amount:p.amount,memo:p.memo,asset:'XLM',issuer:null,ledger:100+i,createdAt:'2026-12-16T09:00:00Z',url:'test-fixture'}));
+ const records=c.plan.map((p,i)=>({hash:String(i+1).padStart(64,'0'),from:c.pk[p.from],to:c.pk[p.to],amount:p.amount,memo:p.memo,asset:'XLM',issuer:null,ledger:100+i,createdAt:'2026-12-16T09:00:00Z',url:'https://horizon-testnet.stellar.org/transactions/'+String(i+1).padStart(64,'0')}));
  return assembleFreshDispatch(day,c,records,'2026-12-16T09:00:00Z');
 }
 async function dbSetup(){
@@ -32,6 +32,7 @@ test('60 procedural variants resolve uniquely with consistent hints, grades and 
  for(let i=0;i<60;i++){
   const day=new Date(Date.UTC(2026,11,17+i)).toISOString().slice(0,10),d=fixture(day);
   const answers=Object.fromEntries(d.questions.map(q=>[q.id,q.answer]));
+  assert.equal(validateFreshPack(d,day),d);
   assert.equal(gradeDispatch(d,answers).score,300);
   assert.equal(reviewDispatch(publicDispatch(d),answers).score,300);
   for(const q of publicDispatch(d).questions){assert.equal('answer' in q,false);assert.equal('explanation' in q,false);assert.ok(explainQuestion(q).format);}
@@ -74,4 +75,11 @@ test('failure produces no unverified dispatch and owner activation binds exactly
  assert.equal((await directorAccess(req,db,'owner','owner@example.test',hash)).admin,true);
  assert.equal((await directorAccess(req,db,'other','owner@example.test',hash)).admin,false);
  sql.close();
+});
+
+test('foundry validation rejects wrong answer and fabricated simulation identifiers',()=>{
+ const day='2026-12-18',d=fixture(day);
+ const corrupt=structuredClone(d),q=corrupt.questions[0];q.answer=[q.options.find(o=>!q.answer.includes(o.id)).id];
+ assert.throws(()=>validateFreshPack(corrupt,day));
+ const fake=structuredClone(d);fake.questions[0].records[0].hash='SIM-1';assert.throws(()=>validateFreshPack(fake,day));
 });

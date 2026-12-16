@@ -11,8 +11,8 @@ Built for **Stellar Hacks: Full Orbit**, December 2026.
 ## Three-minute judge walkthrough
 
 1. Open the live game. As a guest, choose **Campaign preview** and solve the first case. Expand **Inspect on-chain record** to check the transaction directly on Horizon testnet.
-2. Sign in to continue through the eight-case campaign after three guest verdicts. The tasks progress from memo/amount mismatches to replay, incomplete installments, trace ordering, and same-code different-issuer tokens.
-3. Explore **Daily dispatch**: distinct question formats, one ranked submission per UTC day, limited field assistance, answer review after rollover, and server-authoritative points. Create an investigator account to retain your ranked record.
+2. Use **Campaign practice** to rehearse the daily investigation formats with independent, fictional, shuffled receipts. The practice mode provides instant educational feedback and no ranked XP; sign in with Google to continue after three guest practice rounds.
+3. **Field Test · Daily Dispatch is the main ranked game**: three questions using verifiable real Stellar testnet payments. Lock one submission before 00:00 UTC. Scores, XP, explanations and standings are sealed until the same shared deadline for all players. Each player receives deterministic, independently shuffled record and option order. The archive reveals prior answers, even for missed days (no score).
 4. Open **Special operations** for the original testnet multi-step investigation. Use the in-context field guide or the detective partner for explanations without a direct answer.
 5. Open **Judge case lab**, sign in, choose a scenario and generate a genuinely new investigation. The service funds temporary testnet accounts, signs new payments, submits them to Horizon, fetches the receipts and refuses to serve a case unless it is uniquely solvable and all evidence is verified. No wallet or real money is required.
 6. Inspect the Investigator record, five progressive ranks, field tickets, streaks, and opt-in leaderboard. Bureau Control is restricted to the operator on the public site; the local judge demo exposes an isolated, disposable operator workspace.
@@ -76,7 +76,7 @@ Copy the safe `.env.example` to `.env`. The actual .env is ignored by Git. Confi
 
 **Optional email codes:** create a Brevo account and verify an approved sender; configure its transactional API key and sender address. Resend is also supported. Configure the private OTP secret. When Google is configured, email OTP is disabled by default; set `ORBIT_EMAIL_LOGIN_ENABLED=1` only if the email transport is working. For Google-only login you can remove `ORBIT_EMAIL_PROVIDER`, `ORBIT_EMAIL_FROM`, `BREVO_API_KEY`, `RESEND_API_KEY` and `ORBIT_OTP_SECRET` after testing. Do not place email addresses, inbox codes, client secrets, API keys or DB tokens in Git. Owner permissions are determined by verified server identity, never a form entry. Do not enable public accounts without durable storage. Guest preview is still available if neither provider is configured.
 
-Check `/healthz` for `googleAuth`, `emailAuth` and `persistentStorage`. The foundry runs on demand and prepares the next day's dispatch while the server is awake; it does not pretend to run while free hosting sleeps. Free external database and provider usage limits still apply.
+Check `/healthz` for `googleAuth`, `emailAuth` and `persistentStorage`. The foundry automatically checks today and tomorrow on startup and every five minutes while awake. It verifies every real payment, independently checks all answers, locks published dossiers and retries failures up to four times. If fresh generation fails, the independently graded verified original snapshot is an explicitly labelled fallback. No administrator approval is required; a sleeping free host can only resume work when it wakes. Free external database and provider usage limits still apply.
 
 ```bash
 node scripts/smoke-hosted.mjs
@@ -111,3 +111,7 @@ The independent host authenticates users with its own SQLite account store and v
 - Current UI receipts are readable interpretations of actual Horizon transaction records, not screenshots or copies of an explorer interface.
 
 Original project code: MIT. Third-party font and starter notices remain under their respective licenses.
+
+### Field Test and training separation
+
+The public practice generator uses the same question assembly logic with independently generated simulated account names and receipt identifiers (SIM-…), never with real daily records or blockchain links. The production host no longer accepts ranked campaign verdicts; historical campaign XP is retained, and new ranked XP comes only from revealed Field Test scores. Station introductions are remembered per investigator in the browser and can be replayed. All answer visibility is based on server UTC, not a player's device clock.

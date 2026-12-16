@@ -21,7 +21,7 @@ test('daily embargo: submission, reload and squad stats reveal no answer or scor
  for(const id of ['alice','bob'])await req('profile',id,{alias:id});
  sql.exec("INSERT INTO orbit_squads VALUES ('ABCDEF012345','Team','2026-12-17'); INSERT INTO orbit_members VALUES ('alice','ABCDEF012345','2026-12-17'); INSERT INTO orbit_members VALUES ('bob','ABCDEF012345','2026-12-17');");
  const open=await(await req('daily','alice')).json(),refetch=await(await req('daily','alice')).json(),bob=await(await req('daily','bob')).json();
- assert.ok(open.sealed);assert.deepEqual(open.dispatch,refetch.dispatch);assert.ok(open.dispatch.questions.some((q,i)=>JSON.stringify(q.options)!==JSON.stringify(bob.dispatch.questions[i].options)));assert.ok(open.dispatch.questions.every(q=>!('answer' in q)&&!('explanation' in q)));
+ assert.ok(open.sealed);assert.deepEqual(open.dispatch,refetch.dispatch);assert.ok(open.dispatch.questions.some((q,i)=>JSON.stringify(q.options)!==JSON.stringify(bob.dispatch.questions[i].options)));assert.ok(open.dispatch.questions.some((q,i)=>JSON.stringify(q.records)!==JSON.stringify(bob.dispatch.questions[i].records)));assert.equal(open.archiveReview,null);assert.equal(open.revealAt,'2026-12-18T00:00:00.000Z');assert.ok(open.dispatch.questions.every(q=>!('answer' in q)&&!('explanation' in q)));
  const d=JSON.parse(sql.prepare('SELECT payload FROM orbit_days WHERE day=?').get(open.dispatch.day).payload),answers=Object.fromEntries(d.questions.map(q=>[q.id,q.answer]));
  const filed=await(await req('daily/submit','alice',{day:d.day,answers})).json();assert.deepEqual(filed.attempt,{day:d.day,sealed:true});
  assert.deepEqual((await(await req('daily','alice')).json()).attempt,filed.attempt);
@@ -29,7 +29,7 @@ test('daily embargo: submission, reload and squad stats reveal no answer or scor
  const board=await(await req('status','bob')).json();assert.equal(board.leaderboard.find(r=>r.alias==='alice').totalScore,0);assert.equal((await(await req('status','alice')).json()).dispatchXp,0);assert.equal(board.leaderboard.find(r=>r.alias==='alice').correct,0);
  now=new Date('2026-12-18T00:00:01Z');
  const archive=await(await req('daily?day=2026-12-17','alice')).json();assert.ok(archive.closed);assert.equal(archive.attempt.score,300);assert.equal(archive.attempt.results.length,3);
- const missed=await(await req('daily?day=2026-12-17','bob')).json();assert.equal(missed.attempt,null);
+ const missed=await(await req('daily?day=2026-12-17','bob')).json();assert.equal(missed.attempt,null);assert.equal(missed.archiveReview.length,3);assert.ok(missed.archiveReview.every(r=>r.answer.length&&r.explanation));
  assert.equal((await req('daily/submit','bob',{day:d.day,answers})).status,409);
  assert.equal((await(await req('status','bob')).json()).leaderboard.find(r=>r.alias==='alice').totalScore,300);assert.equal((await(await req('status','alice')).json()).dispatchXp,300);assert.equal((await(await req('daily','alice')).json()).dispatchXp,300);
 });

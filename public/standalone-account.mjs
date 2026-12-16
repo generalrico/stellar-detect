@@ -19,7 +19,7 @@ if(document.body.dataset.hostedAccount){
 const reminder=document.querySelector('#guestReminder');
 if(reminder){
  let left=3,last=3,lastShown=0;
- function show(){if(document.querySelector('dialog[open]'))return;document.querySelector('#guestReminderText').textContent=left===0?'Your 3 guest verdicts are used. Verify your email to continue.':left+' of 3 guest verdicts left. Sign in to save XP and play ranked investigations.';reminder.hidden=false;lastShown=Date.now();}
+ function show(){if(document.querySelector('dialog[open]'))return;document.querySelector('#guestReminderText').textContent=left===0?'Your 3 guest practice rounds are used. Sign in with Google to continue.':left+' of 3 practice rounds left. Sign in to play the ranked Field Test.';reminder.hidden=false;lastShown=Date.now();}
  document.addEventListener('orbit:guest-limit',e=>{left=e.detail.remaining;if(left<last&&left<=1)show();last=left;});
  reminder.querySelector('.guest-dismiss').addEventListener('click',()=>reminder.hidden=true);
  setTimeout(()=>{if(!lastShown)show();},90000);

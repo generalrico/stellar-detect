@@ -70,7 +70,7 @@ test('form submission uses authenticated same-origin POST, records once, and rec
  // Incorrect client score is ignored. A lost response is recoverable by a read.
  assert.equal((await request('daily/submit','player',{day:date,answers,score:9000})).status,200);
  const recovered=await (await request('daily','player')).json();
- assert.equal(recovered.attempt.score,300);assert.equal(recovered.attempt.results.length,3);assert.equal((await request('daily/hint','player',{day:date,questionId:secondQuestion})).status,409);
+ assert.deepEqual(recovered.attempt,{day:date,sealed:true});assert.equal((await request('daily/hint','player',{day:date,questionId:secondQuestion})).status,409);
  const repeated=await (await request('daily/submit','player',{day:date,answers:{}})).json();
  assert.equal(repeated.alreadyFiled,true);assert.deepEqual(repeated.attempt,recovered.attempt);
  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM orbit_attempts').get().n,1);

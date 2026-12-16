@@ -3,64 +3,43 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c111b">
-<meta name="description" content="Investigate genuine Stellar testnet records in a campaign of fictional case files.">
+<meta name="description" content="Compete in the daily Field Test using genuine Stellar testnet records; train with fictional receipts in Campaign.">
 <meta property="og:title" content="StellarDetect — The Orbit Bureau">
 <meta property="og:description" content="Open a case, examine the evidence, and file your verdict.">
 <meta property="og:image" content="/assets/share.png">
 <title>StellarDetect — The Orbit Bureau</title>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preload" href="/assets/plex-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/styles-v66.css"><script type="module" src="/app.mjs?v=66"></script><script type="module" src="/social-v66.mjs"></script>
+<link rel="stylesheet" href="/styles-v66.css?v=67"><script type="module" src="/app.mjs?v=67"></script><script type="module" src="/social-v66.mjs?v=67"></script>
 <script type="module" src="/lab-ui.mjs?v=66"></script><script type="module" src="/clock.mjs"></script>
-<script type="module" src="/operation-ui.mjs?v=66"></script><script type="module" src="/director-ui.mjs?v=65"></script><script type="module" src="/partner-ui.mjs?v=66"></script><script type="module" src="/onboarding-ui.mjs?v=65"></script>
-<script type="module" src="/sandbox-ui.mjs?v=65"></script>
+<script type="module" src="/operation-ui.mjs?v=66"></script><script type="module" src="/director-ui.mjs?v=65"></script><script type="module" src="/partner-ui.mjs?v=67"></script><script type="module" src="/onboarding-ui.mjs?v=67"></script>
+<script type="module" src="/sandbox-ui.mjs?v=65"></script><script type="module" src="/station-guide.mjs?v=67"></script>
 </head>
 <body>
 <div class="app-shell">
  <aside class="rail">
   <a class="brand" href="/" aria-label="StellarDetect home"><span class="brand-mark" aria-hidden="true"><i></i></span><span><span class="brand-name">Stellar<span>Detect</span></span><span class="brand-sub">Orbit Bureau</span></span></a>
   <nav class="station-nav" aria-label="Game navigation">
-   <a class="station-link" href="#workspace" aria-current="location"><span class="nav-icon icon-target" aria-hidden="true"></span> Mission control</a>
+   <a class="station-link field-main-link" href="#daily" aria-current="location"><span class="nav-icon icon-daily" aria-hidden="true"></span> <span>Field Test<small>Daily dispatch · Main game</small></span></a>
+   <a class="station-link" href="#workspace"><span class="nav-icon icon-target" aria-hidden="true"></span> Campaign practice</a>
    <a class="station-link" href="#career"><span class="nav-icon icon-profile" aria-hidden="true"></span> Investigator record</a>
-   <a class="station-link" href="#daily"><span class="nav-icon icon-daily" aria-hidden="true"></span> Daily dispatch</a>
    <a class="station-link" href="#squads"><span class="nav-icon icon-squad" aria-hidden="true"></span> Leaderboard</a>
    <a class="station-link" href="#operations"><span class="nav-icon icon-target" aria-hidden="true"></span> Special operations</a>
    <a class="station-link" id="directorNav" href="#director"><span class="nav-icon icon-target" aria-hidden="true"></span> Bureau Control</a>
    <a class="station-link" href="#case-lab"><span class="nav-icon icon-target" aria-hidden="true"></span> Judge case lab</a>
   </nav>
-  <details class="casebook" id="casebook" open>
-    <summary>Campaign assignments <span id="mobileCaseRecord"></span></summary>
-    <div class="nav-heading"><h2>Campaign</h2><p id="caseRecord">0 of 8 reviewed</p></div>
-    <div class="campaign-meter" id="campaignMeter" aria-hidden="true"></div>
-    <nav id="caseNav" aria-label="Case files"></nav>
-    <button id="resetPreview" hidden class="rail-button" type="button">Restart preview</button>
-  </details>
-  <div class="rail-footer"><button id="helpToggle" type="button" aria-expanded="false" class="rail-button"><span class="nav-icon icon-book" aria-hidden="true"></span> Field manual <span class="help-glyph" aria-hidden="true">?</span></button><div class="rail-network"><span class="network-indicator" aria-hidden="true"></span><span>Stellar testnet<small>Original on-chain records</small></span></div></div>
+  <div class="rail-footer"><button id="stationGuideReplay" class="rail-button" type="button">Replay station guide</button><button id="helpToggle" type="button" aria-expanded="false" class="rail-button"><span class="nav-icon icon-book" aria-hidden="true"></span> Field manual <span class="help-glyph" aria-hidden="true">?</span></button><div class="rail-network"><span class="network-indicator" aria-hidden="true"></span><span>Stellar testnet<small>Real Field Test evidence</small></span></div></div>
  </aside>
  <main class="desk">
   <section id="sandboxBar" class="qa-bar" hidden aria-label="Administrator test controls"></section>
-  <div id="campaignView">
-  <header class="toolbar">
-   <div class="station-title"><h1>Mission control</h1><p id="chapterTitle">Chapter 1: Academy</p></div>
-   <div class="toolbar-right"><div class="network-state"><span class="network-indicator" aria-hidden="true"></span><span>Live testnet</span></div><div class="mode-control" role="group" aria-label="Play mode"><button type="button" data-mode="field" aria-pressed="true">Field pass</button><button type="button" data-mode="preview" aria-pressed="false">Campaign preview</button></div></div>
-  </header>
-  <section class="career" id="campaignCareer" aria-label="Investigator career">
-    <div class="credential">
-      <div class="rank-emblem badge-0" id="hudBadge" aria-hidden="true"><span class="rank-insignia" id="rankInsignia">I</span></div>
-      <div class="rank-info"><p>Investigator rank</p><h2 id="rank">Cadet</h2><div class="xp-line"><strong id="xp">0 XP</strong><span id="rankNote">Earn XP to advance</span></div><div class="progress-track" role="progressbar" aria-label="Rank progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill"></div></div></div>
-    </div>
-    <div class="career-stats">
-      <div class="stat streak-stat"><span>Accuracy streak</span><div class="stat-value"><span class="stat-icon streak-icon" aria-hidden="true"></span><strong id="streak">0</strong></div><small id="streakNote">Best: 0</small></div>
-      <div class="stat accuracy-stat"><span>Case accuracy</span><div class="stat-value"><span class="stat-icon accuracy-icon" aria-hidden="true"></span><strong id="accuracy">—</strong></div><small id="accuracyNote">No verdicts</small></div>
-    </div>
-    <div class="field-pass" id="pass"><div class="pass-top"><h2>Field pass</h2><span id="passDate"></span></div><div class="pass-main"><div><strong id="tickets">3</strong><span id="ticketLabel"> available</span></div><div class="ticket-pips" id="ticketPips" aria-hidden="true"></div></div><p id="passNote">Three new verdicts each day.</p><p class="countdown-line">Pass resets in <strong data-countdown="utc">—</strong></p></div>
-  </section>
-  <p id="modeDescription" class="mode-description">Connecting to Bureau Control…</p>
-  <aside id="help" class="manual" hidden><h2>Field manual</h2><ol><li>Read the case and its scenario requirements.</li><li>Inspect the real payment records, including their full account addresses and issuer details.</li><li>Select a receipt, assemble installments, reconstruct a trail, or reject the claimed payment.</li><li>File a verdict to receive an explanation and XP. Incorrect verdicts grant learning XP but end your accuracy streak.</li><li>Field pass mode permits three new verdicts per account per UTC day. Reviewing completed cases is free. Campaign preview is practice only, with unlimited verdicts and no career XP.</li></ol><p>Stellar testnet payments are real public test records. The merchant stories and redemption log are fictional. No wallet or real funds are required.</p></aside>
-  <div id="workspace" aria-busy="true"><section class="loading-panel"><span class="loading-indicator" aria-hidden="true"></span><h2>Opening the casebook</h2><p>Checking the assignment files.</p></section></div>
+  <section id="stationGuide" class="station-guide" hidden aria-labelledby="stationGuideTitle"></section>
+  <div id="campaignView" hidden>
+   <header class="social-heading"><div><h1>Campaign practice</h1><p>Train for the main Field Test with fictional, shuffled receipts and immediate reviews.</p></div><a class="primary" href="#daily">Play ranked Field Test</a></header>
+   <aside id="help" class="manual" hidden><h2>Field manual</h2><ol><li>Read the case and compare every required field.</li><li>Practice using simulated receipts. They are not real testnet transactions.</li><li>Review your answers immediately, and try a new shuffled practice.</li><li>When ready, enter Field Test, inspect real evidence, and lock all answers before midnight UTC.</li></ol></aside>
+   <div id="workspace"><section class="loading-panel"><h2>Preparing fictional evidence</h2></section></div>
   </div>
   <section id="careerView" class="social-view" hidden aria-label="Investigator record">
-   <header class="social-heading"><div><h1>Investigator record</h1><p>Your field accomplishments, rank and next promotion.</p></div><a href="#workspace" class="reject">Resume campaign</a></header>
+   <header class="social-heading"><div><h1>Investigator record</h1><p>Your field accomplishments, rank and next promotion.</p></div><a href="#daily" class="reject">Open Field Test</a></header>
    <div id="careerRecord" class="record-dashboard"><section class="social-panel loading-panel"><h2>Opening your record</h2></section></div>
   </section>
   <section id="operationView" class="social-view" hidden aria-label="Special operations">
@@ -81,7 +60,7 @@
   </section>
   <div id="labTour" class="lab-tour" hidden role="dialog" aria-label="Judge lab guide"><div class="tour-top"><span id="tourStep"></span><button type="button" id="tourSkip" class="quiet-button">Skip tour</button></div><h2 id="tourTitle"></h2><p id="tourText"></p><div class="tour-actions"><button id="tourPrev" class="reject" type="button">Previous</button><button id="tourNext" class="primary" type="button">Next</button></div></div>
   <section id="directorView" class="social-view" hidden aria-label="Bureau Control"><header class="social-heading"><div><h1>Bureau Control</h1><p>Operator oversight for automated investigations and the UTC game cycle.</p></div></header><div id="directorPanel" class="record-dashboard"></div></section>
-  <section id="dispatchView" class="social-view" hidden aria-label="Daily dispatch"></section>
+  <section id="dispatchView" class="social-view" hidden aria-label="Field Test · Daily dispatch"></section>
   <section id="squadView" class="social-view" hidden aria-label="Leaderboard"></section>
   <footer><a href="https://developers.stellar.org/docs/networks" target="_blank" rel="noopener noreferrer">About Stellar testnet</a><span>Educational investigation game. Not a payment processor.</span></footer>
  </main>

@@ -48,11 +48,11 @@ test('server-authoritative scores, invitation membership and privacy',async()=>{
  const correct=Object.fromEntries(internal.questions.map(q=>[q.id,q.answer]));
  await payload('daily/submit','a',{day:d.dispatch.day,answers:{},score:300},400);
  const filed=await payload('daily/submit','a',{day:d.dispatch.day,answers:correct,score:99999});
- assert.equal(filed.attempt.score,300);
+ assert.deepEqual(filed.attempt,{day:d.dispatch.day,sealed:true});
  const repeated=await payload('daily/submit','a',{day:d.dispatch.day,answers:{}});
- assert.equal(repeated.attempt.score,300);assert.equal(repeated.alreadyFiled,true);
+ assert.deepEqual(repeated.attempt,filed.attempt);assert.equal(repeated.alreadyFiled,true);
  const board=(await payload('status','b',undefined)).leaderboard;
- assert.equal(board.find(x=>x.alias==='Alice').totalScore,300);assert.equal(board.find(x=>x.alias==='Alice').dailyScore,300);assert.equal(board.find(x=>x.alias==='Bob').isMe,true);
+ assert.equal(board.find(x=>x.alias==='Alice').totalScore,0);assert.equal(board.find(x=>x.alias==='Alice').dailyScore,0);assert.equal(board.find(x=>x.alias==='Bob').isMe,true);
  assert.ok(!JSON.stringify(board).includes('user_id'));
  assert.equal((await payload('status','c',undefined)).leaderboard.length,1);
  assert.equal((await payload('status','c',undefined)).leaderboard[0].totalScore,0);
