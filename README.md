@@ -4,7 +4,7 @@
 
 Stellar Detect is a game-based blockchain forensics academy. Players act as digital payment detectives, matching real, originally generated Stellar testnet records against fictional merchant invoices, identifying misleading claims, reconstructing split payments and tracing funds across accounts. It develops practical transaction-verification habits instead of teaching blockchain vocabulary alone.
 
-[Original on-chain evidence](EVIDENCE.md) · [Architecture](#architecture) · [Run locally](#run-locally)
+[Play the live game](https://stellar-detect.onrender.com/) · [Original on-chain evidence](EVIDENCE.md) · [Architecture](#architecture) · [Run locally](#run-locally)
 
 Built for **Stellar Hacks: Full Orbit**, December 2026.
 
