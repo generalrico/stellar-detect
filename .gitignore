@@ -46,3 +46,11 @@ yarn-error.log*
 
 # Local judge database
 /.local-demo/
+
+# Permit only the public environment template; never real credentials.
+!.env.example
+/.hosted-data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
