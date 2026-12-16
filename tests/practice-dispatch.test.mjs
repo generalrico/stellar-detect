@@ -13,3 +13,14 @@ test('96 shuffled campaign replicas have unique solvable questions and no live r
  }
  assert.equal(variants.size,4);assert.equal(modes.size,2);assert.ok(seen.size>90);
 });
+test('campaign mirrors legacy and fresh field formats without importing real receipts or keys',()=>{
+ const titles=['Measure the discrepancy','Read the ledger','Match the order reference','Reconstruct the sequence','Read the latest ledger','Audit the incoming balance'];
+ const firsts=['amount-gap','ledger-order','reference-check','reconstruct-order','latest-ledger','incoming-total'];
+ for(let i=0;i<96;i++){
+  const j=i%firsts.length,format=[{id:firsts[j],title:titles[j],kind:j===3?'ordered':'select'},{id:i%4<2?'diagnosis':'triage',title:i%4<2?'Pinpoint the fault':'Quarantine claims',kind:'select'},{id:'advanced',title:i%2?'Trace the payment path':'Reconcile the installments',kind:i%2?'ordered':'select'}];
+  const d=makePracticeDispatch('2026-12-17',i%8,format);
+  assert.deepEqual(d.questions.map(({id,title,kind})=>({id,title,kind})),format);
+  assert.ok(d.questions.every(q=>q.records.every(r=>r.simulated&&r.url===null)));
+  assert.equal(reviewDispatch(d,Object.fromEntries(d.questions.map(q=>[q.id,q.answer]))).score,300);
+ }
+});

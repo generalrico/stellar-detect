@@ -1,6 +1,6 @@
 import {publishPartnerContext} from './partner-context.mjs';
 import {orbitFetch,gameStorage,isSandbox} from './sandbox-client.mjs?v=65';
-import {makePracticeDispatch} from './practice-dispatch.mjs';
+import {makePracticeDispatch} from './practice-dispatch.mjs?v=68';
 import {reviewDispatch,validateSelections} from './dispatch-review.mjs';
 import {rankFor,RANKS} from './progress.mjs';
 import {cleanAmount} from './engine.mjs';
@@ -10,7 +10,8 @@ const guest=()=>document.body.dataset.hostedAccount==='guest';
 const guestKey='stellardetect:guest-practice-rounds';let guestCount=0;try{guestCount=Math.min(3,Math.max(0,Number(localStorage.getItem(guestKey)||0)||0));}catch{}
 let pack,round=0,answers={},review=null,alias='',rankXP=0,legacyXP=0,legacyCount=0,signedIn=!guest(),accountLoaded=false,practiceCompleted=0;
 const format=n=>Number(n).toLocaleString('en-US');
-function newPack(){pack=makePracticeDispatch();round=0;answers={};review=null;render();}
+let practiceFormat=null,formatRequest=null;
+function newPack(){pack=makePracticeDispatch(practiceFormat?.day??undefined,null,practiceFormat?.formats??null);round=0;answers={};review=null;render();}
 function render(){
  const q=pack.questions[round],count=Object.keys(answers).filter(id=>answers[id].length===pack.questions.find(q=>q.id===id).count).length;
  publishPartnerContext('campaign',{question:q.id,kind:q.kind,rule:q.rule,count:q.count,title:q.title,reviewed:!!review,round:round+1,answered:count,total:3,practice:true});
@@ -43,5 +44,16 @@ document.addEventListener('orbit:operation-completed',renderCareer);
 document.addEventListener('orbit:profile',e=>{alias=e.detail||'';renderCareer();});
 document.addEventListener('orbit:career-xp',e=>{if(Number.isSafeInteger(e.detail)&&e.detail>=0){rankXP=e.detail;renderCareer();}});
 async function account(){try{const r=await orbitFetch('/api/orbit/campaign',{credentials:'same-origin',cache:'no-store'});if(!r.ok)return;const d=await r.json();signedIn=!!d.signedIn;legacyXP=Number(d.progress?.xp)||0;legacyCount=Object.keys(d.progress?.records??{}).length;accountLoaded=true;renderCareer();}catch{}}
-document.addEventListener('orbit:route',e=>{if(e.detail==='career')account();});
-newPack();renderCareer();account();
+async function syncPracticeFormat(){
+ if(formatRequest)return formatRequest;
+ formatRequest=(async()=>{try{
+  const r=await orbitFetch('/api/orbit/practice-format',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+  if(r.ok){const f=await r.json();if(/^\d{4}-\d{2}-\d{2}$/.test(f.day)){
+   const changed=JSON.stringify(f)!==JSON.stringify(practiceFormat);practiceFormat=f;
+   if(changed&&pack&&!review&&!Object.values(answers).some(a=>a.length))newPack();
+  }}
+ }catch{}finally{if(!pack)newPack();formatRequest=null;}})();
+ return formatRequest;
+}
+document.addEventListener('orbit:route',e=>{if(e.detail==='career')account();if(e.detail==='campaign')syncPracticeFormat();});
+practice.innerHTML='<p class="small-note">Preparing today’s fictional training exercise…</p>';renderCareer();account();syncPracticeFormat();

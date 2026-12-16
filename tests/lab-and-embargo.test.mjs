@@ -22,6 +22,9 @@ test('daily embargo: submission, reload and squad stats reveal no answer or scor
  sql.exec("INSERT INTO orbit_squads VALUES ('ABCDEF012345','Team','2026-12-17'); INSERT INTO orbit_members VALUES ('alice','ABCDEF012345','2026-12-17'); INSERT INTO orbit_members VALUES ('bob','ABCDEF012345','2026-12-17');");
  const open=await(await req('daily','alice')).json(),refetch=await(await req('daily','alice')).json(),bob=await(await req('daily','bob')).json();
  assert.ok(open.sealed);assert.deepEqual(open.dispatch,refetch.dispatch);assert.ok(open.dispatch.questions.some((q,i)=>JSON.stringify(q.options)!==JSON.stringify(bob.dispatch.questions[i].options)));assert.ok(open.dispatch.questions.some((q,i)=>JSON.stringify(q.records)!==JSON.stringify(bob.dispatch.questions[i].records)));assert.equal(open.archiveReview,null);assert.equal(open.revealAt,'2026-12-18T00:00:00.000Z');assert.ok(open.dispatch.questions.every(q=>!('answer' in q)&&!('explanation' in q)));
+ const format=await(await req('practice-format','bob')).json();
+ assert.equal(format.day,open.dispatch.day);assert.deepEqual(format.formats,open.dispatch.questions.map(({id,title,kind,rule})=>({id,title,kind,rule:rule??null})));
+ assert.ok(format.formats.every(f=>Object.keys(f).sort().join(',')==='id,kind,rule,title'));
  const d=JSON.parse(sql.prepare('SELECT payload FROM orbit_days WHERE day=?').get(open.dispatch.day).payload),answers=Object.fromEntries(d.questions.map(q=>[q.id,q.answer]));
  const filed=await(await req('daily/submit','alice',{day:d.day,answers})).json();assert.deepEqual(filed.attempt,{day:d.day,sealed:true});
  assert.deepEqual((await(await req('daily','alice')).json()).attempt,filed.attempt);
