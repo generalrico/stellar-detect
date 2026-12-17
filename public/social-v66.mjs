@@ -10,7 +10,7 @@ const dailyView=$('dispatchView'),squadView=$('squadView'),campaign=$('campaignV
 let view='campaign',daily=null,round=0,answers={},attempt=null,signedIn=false,profile=null,squad=null,leaderboard=[],sort='daily',dailyLoading=false,squadLoading=false,busy=false,dailyError='',squadError='',lastDaily='',lastStatus='',joinCode=new URLSearchParams(location.search).get('squad')??'',inviteMessage='';
 let editingAlias=false,aliasDraft='';
 let boardScope=joinCode?'squad':'global',globalRows=[],globalDay='',globalOptedIn=false,globalError='';
-let sealed=true,archiveDay='',closed=false,requestedDay='',boardDay='',archiveReview=null,serverOffset=0;
+let sealed=true,archiveDay='',closed=false,requestedDay='',boardDay='',archiveReview=null,serverOffset=0,practiceOnly=false;
 let draftKey='',draftLocked=false,draftSaved=false,localReview=null,fieldAssist=null,assistQuestion='',assistBusy=false,assistError='';
 const navLinks=[...document.querySelectorAll('.station-link')];
 const feedback=t=>{$('announcer').textContent=t;};
@@ -46,7 +46,7 @@ function acceptRanked(result){
  if(view==='daily')window.scrollTo({top:0,behavior:'instant'});
 }
 async function fileDispatch(){
- if(busy||attempt||!daily||!signedIn||!profile||!validateSelections(daily,answers,{complete:true}))return;
+ if(practiceOnly||busy||attempt||!daily||!signedIn||!profile||!validateSelections(daily,answers,{complete:true}))return;
  // Freeze and persist the original choices before making any write.
  draftLocked=true;persistDraft();
  round=-1;if(!sealed){try{localReview=reviewDispatch(daily,answers);}catch{localReview=null;}}
@@ -146,6 +146,9 @@ function renderDaily(){
  if(dailyLoading){dailyView.innerHTML=header+'<section class="social-panel loading-panel"><span class="loading-indicator"></span><h2>Preparing today’s dispatch</h2><p>Opening the verified testnet evidence.</p></section>';return;}
  if(!daily){dailyView.innerHTML=header+'<section class="social-panel"><h2>Dispatch unavailable</h2>'+message(dailyError)+'<button class="primary" data-social="retry-daily">Retry dispatch</button></section>';return;}
  const provenance=(daily.fresh?'<section class="foundry-brief"><div><span class="foundry-label">Fresh testnet dossier</span><h2>'+esc(daily.caseTitle)+'</h2><p>'+esc(daily.caseStory)+'</p></div><div class="foundry-proof"><strong>'+esc(daily.transactionCount)+'</strong><span>New verified payments</span></div></section>':'')+'<p class="small-note dispatch-provenance">'+esc(daily.source)+' · Verified '+esc(new Date(daily.verifiedAt).toISOString().replace('T',' ').slice(0,16))+' UTC. Original transaction links are included below.</p>';
+ if(practiceOnly&&!attempt&&!closed){
+  dailyView.innerHTML=header+provenance+'<section class="social-panel"><h2>Verified historical reserve · Unranked</h2><p>Fresh evidence is unavailable today. Explore these verified historical records or train in Campaign. No ranked points, XP or submission are available for this reserve.</p><a class="primary" href="#workspace">Train in Campaign</a></section>'+daily.questions.map(q=>'<article class="social-panel dispatch-question"><h2>'+esc(q.title)+'</h2><p>'+esc(q.prompt)+'</p>'+expectedBlock(q)+'<div class="dispatch-record-grid">'+q.records.map((r,i)=>recordBlock(r,i)).join('')+'</div></article>').join('');return;
+ }
  if((attempt?.sealed)||(sealed&&draftLocked)){
   dailyView.innerHTML=header+provenance+'<section class="social-panel sealed-dispatch result-enter"><div class="seal-icon" aria-hidden="true">'+(attempt?'✓':'…')+'</div><h2>'+(attempt?'Dispatch sealed':'Submission awaiting confirmation')+'</h2><p>'+(attempt?'Your original answers are recorded. Nobody receives a score or answer key until midnight UTC.':'Your answers are locked on this device, but the server has not confirmed them. Retry before the deadline.')+'</p><div class="seal-timer"><span>'+ (attempt?'Results reveal in':'Time left to file')+'</span><strong data-countdown="utc">—</strong></div>'+(!attempt?message(dailyError)+'<button class="primary" data-social="retry-submit" '+(busy?'disabled':'')+'>'+(busy?'Filing…':'Retry submission')+'</button>':'<a href="#workspace" class="primary">Train in Campaign</a>')+'<p class="small-note">One locked attempt per account. Answers, score, XP and leaderboard update at the same shared deadline.</p></section>';return;
  }
@@ -179,7 +182,7 @@ async function loadDaily(force=false){
  dailyLoading=true;dailyError='';renderDaily();
  try{
   const data=await api('daily'+(archiveDay?'?day='+encodeURIComponent(archiveDay):''));syncCareer(data);
-  closed=!!data.closed;sealed=!isSandbox&&!closed;requestedDay=data.requestedDay??today();archiveReview=data.archiveReview; if(Number.isFinite(Date.parse(data.serverTime))){serverOffset=Date.parse(data.serverTime)-Date.now();document.dispatchEvent(new CustomEvent('orbit:server-time',{detail:serverOffset}));}
+  closed=!!data.closed;practiceOnly=!!data.practiceOnly;sealed=!isSandbox&&!closed;requestedDay=data.requestedDay??today();archiveReview=data.archiveReview; if(Number.isFinite(Date.parse(data.serverTime))){serverOffset=Date.parse(data.serverTime)-Date.now();document.dispatchEvent(new CustomEvent('orbit:server-time',{detail:serverOffset}));}
   if(closed&&!data.attempt){daily=data.dispatch;attempt=null;lastDaily='';return;}
   const key=data.draftScope?'stellar-detect-dispatch-v2:'+data.draftScope:'',changed=daily?.day!==data.dispatch.day||draftKey!==key;
   if(changed){answers={};round=0;localReview=null;draftLocked=false;draftSaved=false;fieldAssist=null;assistQuestion='';}

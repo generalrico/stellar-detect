@@ -83,3 +83,28 @@ test('foundry validation rejects wrong answer and fabricated simulation identifi
  assert.throws(()=>validateFreshPack(corrupt,day));
  const fake=structuredClone(d);fake.questions[0].records[0].hash='SIM-1';assert.throws(()=>validateFreshPack(fake,day));
 });
+
+test('hosted historical reserves cannot award ranked points, while fresh dossiers remain sealed and ranked',async()=>{
+ const day='2026-12-18',now=new Date(day+'T10:00:00Z');
+ for(const fresh of [false,true]){
+  const {sql,db}=await dbSetup();
+  const dispatch=fresh?fixture(day):await (await import('../lib/dispatch.mjs')).generateDispatch(manifest,day,loader);
+  // Pre-existing stored reserve or fresh dossier; neither needs network access.
+  sql.prepare('INSERT INTO orbit_days(day,payload,verified_at) VALUES (?,?,?)').run(day,JSON.stringify(dispatch),dispatch.verifiedAt);
+  const opts={loader,verifiedAt:snapshot.verifiedAt,now,foundryEnabled:true,campaignPracticeOnly:true};
+  const api=(path,data)=>handleOrbit(new Request('https://example.test/api/orbit/'+path,{method:data?'POST':'GET',headers:{'oai-authenticated-user-id':'test-user','Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})}),db,manifest,opts);
+  assert.equal((await api('profile',{alias:'Tester'})).status,200);
+  const opened=await (await api('daily')).json();
+  assert.equal(opened.practiceOnly,!fresh);
+  assert.ok(opened.dispatch.questions.every(q=>!('answer' in q)&&!('explanation' in q)));
+  const answers=Object.fromEntries(dispatch.questions.map(q=>[q.id,q.answer]));
+  const submitted=await api('daily/submit',{day,answers});
+  assert.equal(submitted.status,fresh?200:409);
+  if(fresh)assert.deepEqual((await submitted.json()).attempt,{day,sealed:true});
+  else assert.match((await submitted.json()).error,/unranked/i);
+  assert.equal(sql.prepare('SELECT COUNT(*) n FROM orbit_attempts').get().n,fresh?1:0);
+  if(!fresh)assert.equal((await api('daily/hint',{day,questionId:dispatch.questions[0].id})).status,409);
+  assert.equal((await (await api('status')).json()).dispatchXp,0);
+  sql.close();
+ }
+});

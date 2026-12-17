@@ -1,0 +1,38 @@
+name: Prepare next Field Test
+on:
+  schedule:
+    - cron: '17 5,13,20 * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: field-test-foundry
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      APP: https://stellardetect.onrender.com
+    steps:
+      - name: Queue and verify the next UTC dossier
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The host performs preparation; this workflow only wakes and checks it.
+          for n in {1..8}; do
+            if curl -fsS --max-time 20 "$APP/healthz" | jq -e '.status == "ok" and .autoPrepare == true' >/dev/null; then
+              ready=1; break
+            fi
+            sleep 10
+          done
+          if [[ "${ready:-0}" != 1 ]]; then
+            echo "Host unavailable or automatic preparation disabled." >&2; exit 1
+          fi
+          for n in {1..24}; do
+            if curl -fsS --max-time 10 "$APP/api/orbit/foundry/status" | jq -e '.next.ready == true and .next.fresh == true' >/dev/null; then
+              echo "Next verified dossier is ready."; exit 0
+            fi
+            sleep 15
+          done
+          echo "Fresh verification is not ready. The automatic retry schedule and unranked historical reserve remain available." >&2
+          exit 1

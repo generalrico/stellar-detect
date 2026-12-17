@@ -1,117 +1,126 @@
-# StellarDetect — Orbit Bureau
+# StellarDetect
 
-**Learn to trust the ledger, not the receipt.**
+**Don't just learn Stellar. Investigate it.**
 
-StellarDetect is a game-based blockchain forensics academy. Players act as digital payment detectives, matching real, originally generated Stellar testnet records against fictional merchant invoices, identifying misleading claims, reconstructing split payments and tracing funds across accounts. It develops practical transaction-verification habits instead of teaching blockchain vocabulary alone.
+StellarDetect is a blockchain investigation game built for **Stellar Hacks: Full Orbit (December 2026)**. It helps Stellar newcomers, wallet users and payment-operations trainees build practical transaction-verification habits by investigating real testnet payments. Players learn to examine payment amounts, assets and issuers, destinations, memos, chronological ledger order and settlement paths rather than trusting a receipt alone.
 
-[Current live demo](https://stellar-detect.onrender.com/) · [Original on-chain evidence](EVIDENCE.md) · [Architecture](#architecture) · [Run locally](#run-locally)
+- **Play:** <https://stellardetect.onrender.com/>
+- **Source:** <https://github.com/generalrico/stellardetect>
+- **On-chain evidence:** [EVIDENCE.md](EVIDENCE.md)
+- **Network:** Stellar testnet; classic payment transactions, not Soroban contracts or mainnet funds.
 
-Built for **Stellar Hacks: Full Orbit**, December 2026.
+## Judge walkthrough
 
-## Three-minute judge walkthrough
-
-1. Open the live game. As a guest, choose **Campaign preview** and solve the first case. Expand **Inspect on-chain record** to check the transaction directly on Horizon testnet.
-2. Use **Campaign practice** to rehearse the daily investigation formats with independent, fictional, shuffled receipts. The practice mode provides instant educational feedback and no ranked XP; sign in with Google to continue after three guest practice rounds.
-3. **Field Test · Daily Dispatch is the main ranked game**: three questions using verifiable real Stellar testnet payments. Lock one submission before 00:00 UTC. Scores, XP, explanations and standings are sealed until the same shared deadline for all players. Each player receives deterministic, independently shuffled record and option order. The archive reveals prior answers, even for missed days (no score).
-4. Open **Special operations** for the original testnet multi-step investigation. Use the in-context field guide or the detective partner for explanations without a direct answer.
-5. Open **Judge case lab**, sign in, choose a scenario and generate a genuinely new investigation. The service funds temporary testnet accounts, signs new payments, submits them to Horizon, fetches the receipts and refuses to serve a case unless it is uniquely solvable and all evidence is verified. No wallet or real money is required.
-6. Inspect the Investigator record, five progressive ranks, field tickets, streaks, and opt-in leaderboard. Bureau Control is restricted to the operator on the public site; the local judge demo exposes an isolated, disposable operator workspace.
+1. Open the live game. A guest can inspect the daily Field Test and play up to three Campaign practice rounds. Sign in with Google to record ranked results and access account features; no wallet, payment or ChatGPT account is required.
+2. **Field Test · Daily Dispatch** is the central ranked mode. Three questions use real, originally generated Stellar testnet evidence. Players inspect receipts, follow explorer links and lock one submission before 00:00 UTC. Results, explanations, XP and ranked standings are released together at rollover; the previous day's archive remains available. Record and choice presentation is shuffled per player.
+3. **Campaign practice** uses the same investigative skills with independently generated fictional receipts and shuffled options. It provides immediate feedback without exposing the current Field Test answers or awarding ranked XP.
+4. **Special operations** offers connected, multi-stage investigations with original testnet evidence. Players can trace related transactions, classify claims and reconcile exact installments to earn a practice medal.
+5. The **Detective Partner** offers contextual learning guidance and the **Detective Report** recommends targeted practice after a ranked result is revealed. Station introductions and a replayable guide explain each area.
+6. **Judge case lab** generates a new testnet investigation from verified payments. Sign in to use this feature. It creates temporary testnet accounts, signs and submits payments, retrieves real receipts, and validates the solution before presenting a case.
+7. The **Investigator record** shows five progressive ranks and XP. The alias-only leaderboard is opt-in; signing in is required to view standings. The responsive sidebar adapts from desktop to mobile.
+8. **Bureau Control** is available only to the verified owner on the public service. For examining operator functionality, use the isolated local judge mode described below. Do not share real operator credentials.
 
 ## Why Stellar is essential
 
-The evidence itself is the game: the issuer, asset code, memo, sender, recipient, ledger sequence, transaction hash, payment amount and confirmation status are read from Stellar. The engine uses integer stroops rather than floating point for exact monetary arithmetic. Fictional invoices and investigation narratives are clearly distinguished from real on-chain records.
+The ledger provides the evidence for the investigations: payment confirmation, transaction hash, sender, recipient, amount, exact asset identity, memo and ledger sequence. Monetary arithmetic uses integer stroops instead of floating-point approximation.
 
-The fresh lab and foundry use the Stellar JavaScript SDK, temporary accounts funded by Friendbot, the **Stellar testnet** network passphrase and Horizon. All payments are self-generated for the project; live verification checks hashes, expected sender and confirmed payment details. This project uses classic Stellar transactions rather than claiming a Soroban deployment or mainnet integration.
+The Foundry and Judge Case Lab use the Stellar JavaScript SDK, Friendbot-funded temporary accounts, the testnet network passphrase, signed transactions and Horizon. The engine verifies the receipts and independently checks question grading. Fresh daily dossiers are prepared by an automated server process, locked once published and labelled with their verification status. Only fresh dossiers are ranked; historically verified reserves are unranked. Fictional invoices and simulated Campaign practice receipts are not on-chain claims.
 
-## Run locally
+### Original, independently checkable transactions
 
-Requirements: Node.js 22.13 or later; npm; internet access to Horizon and Friendbot for live generation and live verification.
+| Evidence | Stellar Horizon testnet |
+|---|---|
+| Archived training evidence | [5a6aeb440b1e47f4126ed92df0259ed58f91af729fc80408a2421a7716209b10](https://horizon-testnet.stellar.org/transactions/5a6aeb440b1e47f4126ed92df0259ed58f91af729fc80408a2421a7716209b10) |
+| Special operation | [13c19b2a37af301bb516b4a6fe0041ffe11d62dab6845137593dd56c498aac7c](https://horizon-testnet.stellar.org/transactions/13c19b2a37af301bb516b4a6fe0041ffe11d62dab6845137593dd56c498aac7c) |
+| Original fresh Judge Case Lab proof | [d116605f1cb79645e3d4ffaeee581b751a56988b03496ba50623aef10e8cbb7e](https://horizon-testnet.stellar.org/transactions/d116605f1cb79645e3d4ffaeee581b751a56988b03496ba50623aef10e8cbb7e) |
+
+The evidence bundle contains 41 original testnet payment records, rechecked against Horizon on December 17, 2026: 26 archived training payments, 11 special-operation payments and 4 independent fresh-case payments. These are historical verification examples, not the unreleased answer key for a current ranked challenge. [EVIDENCE.md](EVIDENCE.md) describes them in detail.
+
+## How to run
+
+**Requirements:** Node.js 22.13 or newer, but below Node 25; npm; internet access to Horizon and Friendbot for live verification and fresh-case generation.
 
 ```bash
+git clone https://github.com/generalrico/stellardetect.git
+cd stellardetect
 npm ci
 npm start
 ```
 
-Open http://127.0.0.1:4173. On Windows PowerShell, use `npm.cmd ci` and `npm.cmd start` if script execution is disabled. To select another port, set the PORT environment variable before running start.
+Open <http://127.0.0.1:4173>. On Windows PowerShell, use `npm.cmd ci` and `npm.cmd start` if execution policy prevents npm from running.
 
-The local adapter uses a single **isolated judge identity**, a loopback-only web server, and SQLite in `.local-demo/`. It does not access or change hosted users or hosted score records. Local Bureau Control is accessible for testing. Use its sandbox controls or stop the server and remove the local-demo directory to reset local test state. Do not deploy the local identity adapter on the public internet. The local and independent hosted builds read an optional .env file. No API keys are required for core gameplay. The detective partner uses its built-in contextual knowledge without a model API key; external-model enhancement is optional in the hosted adapter.
+The node entry point is a portable, **loopback-only, isolated judge demo** with a local test identity and SQLite data in `.local-demo/`. It is deliberately separate from the public game, has no access to hosted players or scores, and allows inspection of Bureau Control. No external database, OAuth credentials or email API is needed to use it. Never deploy this local identity adapter on a public interface.
+
+Use the sandbox controls or remove the local demo database after stopping the server if you wish to reset its disposable data.
+
+### Tests and verification
 
 ```bash
 npm test
 npm run verify
+node scripts/smoke-hosted.mjs
 ```
 
-The test suite includes live Horizon verification, generation and grading properties, authorization, quotas, embargo rules, leaderboard privacy and an isolated operator mode. The verify command independently resolves original campaign, special-operation and separate fresh judge-case transaction records against Horizon.
+The tests cover unique solutions, exact grading, shared answer embargo, independent practice generation, quotas, authentication, privacy, operator isolation and case verification. The original evidence verification requires Internet access. The hosted smoke script uses a simulated email transport, temporary SQLite data and no real credentials or email delivery.
 
-## Independent hosting (no ChatGPT dependency)
+## Independent hosting
+
+The public Node host is separate from the portable local judge mode. It serves the website and API using verified per-user accounts.
 
 ```bash
 npm ci
 npm run start:hosted
 ```
 
-This runs an independent Node HTTP server, including the game and real Stellar testnet API. Without a public origin it binds only to loopback. New accounts verify a required email using a one-time six-digit code; subsequent logins use email codes rather than passwords. Codes expire in ten minutes, are HMAC-protected at rest, and can be used only once. Repeated sends and attempts are limited. Unique usernames are checked case-insensitively by the database and are used on the leaderboard. Emails stay private. Guests can file three practice verdicts on their browser; no guest practice XP is awarded to ranked accounts.
+Copy the safe `.env.example` template to `.env` for local configuration. Do not commit actual environment files or database credentials.
 
-Copy the safe `.env.example` to `.env`. The actual .env is ignored by Git. Configure credentials only in Render Environment settings. Deploy a Node web service with build command `npm ci`, start command `npm run start:hosted`, health check `/healthz`. Node is pinned in .node-version. The previous demo's unverified username/password accounts cannot be transferred into verified identities automatically.
+On Render, use a Node web service, build command `npm ci`, start command `npm run start:hosted` and health check `/healthz`. Use the deployed HTTPS origin; Render supplies `RENDER_EXTERNAL_URL` and `PORT`. The Node version is pinned in `.node-version`. Outside Render, set `PUBLIC_ORIGIN` to the exact HTTPS origin.
 
 | Environment variable | Purpose |
 |---|---|
-| PUBLIC_ORIGIN | Exact public HTTPS origin; unnecessary on Render |
-| ORBIT_DB_PATH | Local SQLite file outside public assets |
-| TURSO_DATABASE_URL / TURSO_AUTH_TOKEN | Optional persistent external libSQL database; configure both |
-| ORBIT_PERSISTENT_STORAGE | Set to 1 only for a local DB on a confirmed durable disk; external DB automatically reports durable |
-| GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET | Web OAuth client from Google Auth Platform; server validates identity tokens |
-| ORBIT_EMAIL_LOGIN_ENABLED | Set 1 only to also offer email OTP when Google login is configured; off by default |
-| ORBIT_EMAIL_PROVIDER | Optional: brevo or resend, only for email OTP |
-| ORBIT_EMAIL_FROM | Provider-approved sending email address |
-| BREVO_API_KEY / RESEND_API_KEY | Secret provider key, matching selected provider |
-| ORBIT_OTP_SECRET | Random secret of at least 32 characters; generate with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` |
-| ORBIT_ADMIN_EMAIL | Owner's private email; admin access requires verified ownership |
-| ORBIT_AUTO_PREPARE | Set 0 to disable background preparation; defaults to enabled |
-| OPENAI_API_KEY / OPENAI_PARTNER_MODEL | Optional model enhancement |
+| PORT | Port supplied by host; 4173 locally |
+| PUBLIC_ORIGIN | Public HTTPS origin; unnecessary on Render |
+| ORBIT_DB_PATH | Local SQLite database path outside public assets |
+| TURSO_DATABASE_URL / TURSO_AUTH_TOKEN | Optional durable remote libSQL storage; provide both or neither |
+| ORBIT_PERSISTENT_STORAGE | Set to 1 only for confirmed durable local storage; remote storage is recognized automatically |
+| GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET | Google web OAuth client, required for Google sign-in |
+| ORBIT_ADMIN_EMAIL | Private verified owner address for Bureau Control authorization |
+| ORBIT_AUTO_PREPARE | Auto-preparation enabled unless set to 0 |
+| ORBIT_EMAIL_LOGIN_ENABLED | Optional OTP fallback alongside Google; off when Google is enabled unless set to 1 |
+| ORBIT_EMAIL_PROVIDER / ORBIT_EMAIL_FROM | Optional configured email-code provider and approved sender |
+| BREVO_API_KEY / RESEND_API_KEY | Optional matching transactional email provider key |
+| ORBIT_OTP_SECRET | Optional email-code HMAC secret, at least 32 characters |
+| OPENAI_API_KEY / OPENAI_PARTNER_MODEL | Optional model enhancement; contextual guide works without a model key |
 
-**Free persistent hosting setup:** Create a Turso cloud database; copy the libsql URL and create a database token. Add both to Render, not the repository. The SQLite-compatible remote adapter uses parameterized queries and atomic transactional batches. Migrations execute at application startup. If either variable is missing or the database cannot connect, the host fails rather than silently falling back to ephemeral SQLite.
+**Google-only account flow.** Configure a Google OAuth web application with the exact origin and authorized redirect URI `<origin>/auth/google/callback`. The backend uses authorization-code flow, state, PKCE, nonce and server-side identity-token verification, with basic identity scopes. New users choose a public alias; subsequent sign-in retains the same account. The service does not request Gmail access or retain Google access or refresh tokens. The public demo uses Google login, not email delivery. Production public sign-in requires durable storage. Google audience and publication configuration must allow intended judges.
 
-**Google sign-in (recommended):** Create a Google Auth Platform project with External audience and a Web application OAuth client. The authorized origin is your deployed HTTPS origin, and the authorized redirect URI is `<origin>/auth/google/callback`. Use only basic identity scopes (`openid`, `email`). Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` on the server, and configure `ORBIT_ADMIN_EMAIL` to the owner's verified Google email. The first sign-in asks for a unique public investigator username; subsequent sign-ins keep the same account and progress. Google Gmail and verified Workspace identities are supported. The app uses authorization-code flow with state, PKCE, nonce and server-side token validation; it does not retain Google tokens or access Gmail. See `/privacy` for the account data notice. A custom email-sending domain is not needed for this flow, though Google's production branding and verification policies still apply.
+**Durable storage.** The Turso adapter uses SQLite-compatible remote queries and atomic batches. Startup applies migrations; misconfigured remote credentials cause a connection failure rather than an unnoticed fallback. Without a durable database, the hosted guest preview can work but the public account service is not enabled. The live service reports `persistentStorage: true` and `googleAuth: true` at [its health endpoint](https://stellardetect.onrender.com/healthz).
 
-**Optional email codes:** create a Brevo account and verify an approved sender; configure its transactional API key and sender address. Resend is also supported. Configure the private OTP secret. When Google is configured, email OTP is disabled by default; set `ORBIT_EMAIL_LOGIN_ENABLED=1` only if the email transport is working. For Google-only login you can remove `ORBIT_EMAIL_PROVIDER`, `ORBIT_EMAIL_FROM`, `BREVO_API_KEY`, `RESEND_API_KEY` and `ORBIT_OTP_SECRET` after testing. Do not place email addresses, inbox codes, client secrets, API keys or DB tokens in Git. Owner permissions are determined by verified server identity, never a form entry. Do not enable public accounts without durable storage. Guest preview is still available if neither provider is configured.
+**Daily preparation.** The server checks the current and next UTC day on startup and every five minutes while awake when auto-preparation is enabled. Requests for missing daily evidence may also cause generation. Generation is idempotent, validates the submitted Stellar transactions and checks grading before storing a dossier. Confirm status at [the public readiness endpoint](https://stellardetect.onrender.com/api/orbit/foundry/status). The scheduled GitHub Actions wake the host and poll the read-only readiness endpoint; the host itself performs preparation. Free hosting can sleep; if fresh evidence is unavailable, a clearly labelled verified historical reserve remains available for inspection, with no ranked submissions or XP. Do not claim guaranteed uninterrupted background processing or enable unauthenticated generation endpoints merely for scheduling.
 
-Check `/healthz` for `googleAuth`, `emailAuth` and `persistentStorage`. The foundry automatically checks today and tomorrow on startup and every five minutes while awake. It verifies every real payment, independently checks all answers, locks published dossiers and retries failures up to four times. If fresh generation fails, the independently graded verified original snapshot is an explicitly labelled fallback. No administrator approval is required; a sleeping free host can only resume work when it wakes. Free external database and provider usage limits still apply.
-
-```bash
-node scripts/smoke-hosted.mjs
-```
-
-This local integration test verifies independent signup and session rotation, private account records, protected Bureau Control, cross-origin write rejection and guest preview. Run it before deploying.
+**Privacy.** Public scores show selected aliases, not email addresses. The application restricts Bureau Control on the server based on verified owner identity. The [privacy notice](https://stellardetect.onrender.com/privacy) explains account data and essential session cookies. No API tokens, live databases, personal addresses, unpublished dossiers or private signing keys should be committed.
 
 ## Architecture
 
-| Directory | Purpose |
+| Area | Purpose |
 |---|---|
-| `ui/index.html`, `public/` | Responsive game shell, interactive case workspace, rank and progression, special operations, hints, contextual partner, social and lab interfaces |
-| `lib/engine.mjs`, `lib/evidence.mjs` | Receipt fetching, validation, exact matching, chronological graph-path logic, unique-solution checks, verified snapshots |
-| `lib/dispatch.mjs`, `lib/foundry.mjs`, `lib/foundry-jobs.mjs` | Procedurally authored puzzles, daily question delivery, retry and verified fallback, answer embargo |
-| `lib/lab.mjs` | Real testnet transaction generation and fresh case verification |
-| `lib/orbit-api.mjs`, `lib/director.mjs`, `lib/operator.mjs`, `lib/sandbox.mjs` | Server-side gameplay, identities, permissions, authoritative records and isolated operator QA |
-| `drizzle/` | SQL schema migrations |
-| `server.mjs` | Portable local-only HTTP and SQLite adapter |
-| `hosted-server.mjs`, `lib/email-code-auth.mjs`, `lib/hosted-db.mjs` | Independent public Node host, verified email accounts and persistent database adapter |
-| `app/`, `worker/`, `deployment/` | Hosted adapter and original deployment dependency manifests; hosted auth, secret bindings, scheduler and database must be configured by the deployment operator |
-| `tests/`, `scripts/`, `evidence/` | Tests, verification and generation utilities, standalone original fresh-case proof |
+| `ui/index.html`, `public/` | Responsive game UI, station guide, practice, detective report and record presentation |
+| `lib/engine.mjs`, `lib/evidence.mjs` | Receipt resolution, exact amount arithmetic, transaction validation and verified snapshots |
+| `lib/dispatch.mjs`, `lib/foundry.mjs`, `lib/foundry-jobs.mjs` | Daily puzzle generation, verification, idempotent jobs, reserve fallbacks |
+| `lib/lab.mjs` | Original fresh testnet investigations |
+| `lib/orbit-api.mjs`, `lib/director.mjs`, `lib/operator.mjs`, `lib/sandbox.mjs` | Gameplay API, server-authoritative scoring, embargo, roles and isolated operator mode |
+| `lib/google-auth.mjs`, `lib/email-code-auth.mjs`, `lib/hosted-db.mjs` | Verified identity, account sessions and local/remote persistence |
+| `server.mjs`, `hosted-server.mjs` | Local and independent public Node adapters |
+| `drizzle/`, `tests/`, `scripts/`, `evidence/` | Migrations, tests, reproducibility utilities and original evidence |
 
-The independent host authenticates users with its own SQLite account store and validates the session cookie; the legacy hosting adapter delegates identity to its hosting platform. Neither public adapter should accept client-provided identity headers. The production database, secrets, scheduler credentials and unrevealed future dispatch packs are intentionally excluded. The public repository includes the generator, verified campaign snapshot, and released demonstration evidence. To reproduce the hosted build, restore the dependency manifests from deployment into the project root and configure your own platform's D1-compatible database, authenticated identity headers, and environment bindings. The portable entry point is the recommended reproducibility path without hosted services.
+Legacy framework/deployment files are retained for reference. The root package and the Node entry points above are the recommended reproducibility path; judges do not need any proprietary hosting or ChatGPT account.
 
-## Scope and limitations
+## Scope, limitations and license
 
-- No real funds, no custody, and no wallet signing by players. XP is game progress, not a tradable asset.
-- Testnet can reset and public network services may rate-limit; existing verified snapshots are clearly labeled, and fresh lab generation fails safely when confirmation is unavailable.
-- Daily puzzles prepare via on-demand server logic and the independent host's interval while the service is awake. Free-tier hibernation or testnet outages may delay fresh generation; verified fallback records are clearly labeled.
-- The contextual partner explains mechanics and navigation, and avoids directly supplying current graded answers. The optional hosted model requires an operator-provided API key.
-- The hosted public leaderboard is opt-in; personal onboarding survey answers and production data are not included in source.
-- Current UI receipts are readable interpretations of actual Horizon transaction records, not screenshots or copies of an explorer interface.
+- Testnet only: no real funds, custody, player wallet signing, or transferable XP.
+- Horizon and Friendbot may rate-limit or testnet may reset. Fresh verification failures do not become fabricated evidence. Historical snapshots are distinctly labelled.
+- Public ranked answers remain sealed on the server until UTC rollover. Deterministic historical reserves can be independently reproduced from the public source, so they are explicitly unranked. The hosted server rejects ranked reserve submissions before any score is recorded.
+- The contextual Detective Partner is available without an external model; optional model enhancement requires an operator-provided key.
+- The narrated presentation uses an isolated replay environment with genuine captured testnet receipts. It demonstrates actual gameplay and owner-only functionality without disclosing production accounts or implying that the local operator workspace is public.
 
-Original project code: MIT. Third-party font and starter notices remain under their respective licenses.
-
-### Field Test and training separation
-
-The public practice generator uses the same question assembly logic with independently generated simulated account names and receipt identifiers (SIM-…), never with real daily records or blockchain links. The production host no longer accepts ranked campaign verdicts; historical campaign XP is retained, and new ranked XP comes only from revealed Field Test scores. Station introductions are remembered per investigator in the browser and can be replayed. All answer visibility is based on server UTC, not a player's device clock.
+Original project code: [MIT](LICENSE). Third-party assets and dependencies remain under their respective licenses.
